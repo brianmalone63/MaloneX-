@@ -14,6 +14,7 @@ import { getGreeting } from '../../lib/language.js';
 import { getCommandCategories } from '../../lib/menuCommands.js';
 import { openMenuSession } from '../../lib/menuSession.js';
 import { BRAND, timeGreeting, row, rule, footer, menuHead, note, ICON } from '../../lib/brand.js';
+import { getRandomMenuPict } from '../../lib/menuImage.js';
 
 const getTimeGreeting = () => {
     try { return getGreeting(); } catch {
@@ -66,6 +67,11 @@ export default {
     description: 'Displays the MaloneX command menu',
     run: async (context) => {
         const { client, m, mode, pict, botname, prefix, totalCommands } = context;
+
+        // Menu image rotation: one approved brand image per .menu execution,
+        // never repeating the immediately previous one (see lib/menuImage.js).
+        // The permanent bot logo (context.pict) stays untouched everywhere else.
+        const menuPict = getRandomMenuPict(pict);
 
         await client.sendMessage(m.chat, { react: { text: '👑', key: m.key } });
 
@@ -181,8 +187,8 @@ Text after "${commandName}" was ignored.
 
         let sentFancy = false;
         try {
-            if (!pict?.length) throw new Error('no menu image');
-            const resized = await sharp(pict)
+            if (!menuPict?.length) throw new Error('no menu image');
+            const resized = await sharp(menuPict)
                .resize(800, 436, { fit: 'cover', position: 'center' })
                .jpeg({ quality: 90 })
                .toBuffer();
@@ -290,7 +296,7 @@ Text after "${commandName}" was ignored.
             await client.relayMessage(m.chat, payload, {
                 messageId: randomUUID()
             });
-            await registerCategoryHandler(client, m, pict, categories);
+            await registerCategoryHandler(client, m, menuPict, categories);
             sentFancy = true;
         } catch (e) {
             sentFancy = false;
@@ -301,7 +307,7 @@ Text after "${commandName}" was ignored.
             const btnV2 = new ButtonV2(client);
             btnV2.setBody(menuText)
                .setFooter(footer(''))
-               .setThumbnail(pict)
+               .setThumbnail(menuPict)
                .addButton('𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', `${prefix}fullmenu`)
                .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${prefix}settings`)
                .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`);
@@ -319,7 +325,7 @@ Text after "${commandName}" was ignored.
                                 title: botname || BRAND.name,
                                 body: BRAND.tagline,
                                 mediaType: 1,
-                                thumbnail: pict,
+                                thumbnail: menuPict,
                                 mediaUrl: '',
                                 sourceUrl: BRAND.repo,
                                 showAdAttribution: false,
@@ -351,7 +357,7 @@ Text after "${commandName}" was ignored.
                 await client.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
             } catch {
                 await client.sendMessage(m.chat, {
-                    image: pict,
+                    image: menuPict,
                     caption: menuText,
                     mentions: [m.sender],
                     contextInfo: {
@@ -359,7 +365,7 @@ Text after "${commandName}" was ignored.
                             title: botname || BRAND.name,
                             body: BRAND.tagline,
                             mediaType: 1,
-                            thumbnail: pict,
+                            thumbnail: menuPict,
                             mediaUrl: '',
                             sourceUrl: BRAND.repo,
                             showAdAttribution: false,
