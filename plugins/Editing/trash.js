@@ -25,8 +25,7 @@ try {
                 ppuser = 'https://telegra.ph/file/9521e9ee2fdbd0d6f4f1c.jpg'
             }
                         result = await canvacord.Canvacord.trash(ppuser);
-        } 
-
+        }
 
         await client.sendMessage(m.chat, { image: result, caption: cap });
 

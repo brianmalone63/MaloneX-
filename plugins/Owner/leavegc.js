@@ -1,4 +1,4 @@
-import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js'; 
+import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
@@ -34,10 +34,10 @@ in groups.`)}`);
         try {
             const maxMentions = 50;
             const mentions = participants.slice(0, maxMentions).map(a => a.id);
-            await client.sendMessage(m.chat, { 
+            await client.sendMessage(m.chat, {
                 text: `${legacyCard(`LEAVING`, `${botname} is leaving this group.
-Goodbye everyone. ${mentions.length < participants.length ? '(Too many members to mention all.)' : ''}`)}`, 
-                mentions 
+Goodbye everyone. ${mentions.length < participants.length ? '(Too many members to mention all.)' : ''}`)}`,
+                mentions
             });
             console.log(`[LEAVE-DEBUG] Leaving group ${m.chat}, mentioned ${mentions.length} participants`);
             await client.groupLeave(m.chat);

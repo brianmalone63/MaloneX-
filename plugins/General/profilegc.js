@@ -53,8 +53,8 @@ Messages : ${info.announce ? 'Admins Only' : 'Everyone'}
 Edit Info : ${info.restrict ? 'Admins Only' : 'Everyone'}
 Add Members : ${info.memberAddMode ? 'Everyone' : 'Admins Only'}`)}`;
 
-    await client.sendMessage(m.chat, { 
-        image: { url: pp }, 
+    await client.sendMessage(m.chat, {
+        image: { url: pp },
         caption: caption
     });
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

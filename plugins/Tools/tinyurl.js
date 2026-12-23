@@ -21,7 +21,7 @@ export default {
         }
 
         let url = text.trim();
-        
+
         if (!url.startsWith('http://') && !url.startsWith('https://')) {
             url = 'https://' + url;
         }
@@ -91,7 +91,7 @@ Response Time: ${responseTime}`,
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
 
             let errorMessage = "Failed to shorten URL, your link is probably trash. ";
-            
+
             if (error.response?.status === 400) {
                 errorMessage += "Invalid URL format. 🔗";
             } else if (error.response?.status === 429) {

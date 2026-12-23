@@ -1,4 +1,4 @@
-import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js'; 
+import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
@@ -16,11 +16,11 @@ This command is meant for groups.`)}`);
          if (!isBotAdmin) {
              await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
              return sendInteractive(client, m, `${legacyCard(`OADMIN`, `
-I need admin privileges.`)}`); 
+I need admin privileges.`)}`);
          }
 
-                 await client.groupParticipantsUpdate(m.chat,  [m.sender], 'promote'); 
- sendInteractive(client, m, `${legacyCard(`PROMOTED`, `Promoted. Now you have power.`)}`); 
+                 await client.groupParticipantsUpdate(m.chat,  [m.sender], 'promote');
+ sendInteractive(client, m, `${legacyCard(`PROMOTED`, `Promoted. Now you have power.`)}`);
           })
 
 }

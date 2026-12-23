@@ -7,9 +7,6 @@ export default async (context) => {
 const { client, m, text } = context;
 await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-
-
-
         try {
             if (!text) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

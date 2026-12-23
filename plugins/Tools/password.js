@@ -1,5 +1,5 @@
 import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
-  
+
 import { legacyCard } from '../../lib/brand.js';
 
   export default {
@@ -38,4 +38,3 @@ Save it. I won't regenerate it for you.`)}`;
           }
       }
   };
-  

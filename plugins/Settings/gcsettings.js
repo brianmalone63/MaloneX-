@@ -51,7 +51,7 @@ export default async (context) => {
 `;
         response += `Antigroupstatus: ${mode(groupSettings.antigroupstatus)}
 `;
-        response += `━━━━━━━━━━━━━━━━━━━━
+        response += `━━━━━━━━━━
 > 👑 *MaloneX*`;
 
         await sendInteractive(client, m, response);

@@ -29,26 +29,26 @@ export default {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                     return sendInteractive(client, m, `${legacyCard(`ERROR`, `No packages found in scope *${query}*`)}`);
                 }
-                
+
                 query = list[0]?.name || list[0]?.package?.name || query;
             }
 
             const npmRes = await fetch(`https://registry.npmjs.org/${encodeURIComponent(query)}`);
             const data = await npmRes.json();
-            
+
             const latest = data["dist-tags"]?.latest;
             if (!latest) throw new Error('No latest version found');
-            
+
             const tarball = data.versions?.[latest]?.dist?.tarball;
             if (!tarball) throw new Error('No download link found');
 
             const fileRes = await fetch(tarball);
             const fileBuffer = await fileRes.arrayBuffer();
-            
+
             const fileName = `${query.replace(/\//g, '-')}-${latest}.tgz`;
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            
+
             await client.sendMessage(m.chat, {
                 document: Buffer.from(fileBuffer),
                 fileName: fileName,

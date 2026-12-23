@@ -21,14 +21,14 @@ Example: .runjs console.log("hello")`)}`);
     try {
         let result = await node.runSource(code);
         console.log(result);
-        
+
         let output = result.stdout || 'No output';
         let error = result.stderr ? `stderr: ${result.stderr}
 ` : '';
-        
+
         sendInteractive(client, m, `${legacyCard(`JS OUTPUT`, `${output}
-${error}━━━━━━━━━━━━━━━━━━━━`)}`);
-        
+${error}━━━━━━━━━━`)}`);
+
     } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         console.log(err);

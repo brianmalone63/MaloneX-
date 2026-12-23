@@ -79,4 +79,3 @@ than your intelligence.`)}`);
           }
       }
   };
-  

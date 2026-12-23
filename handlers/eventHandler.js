@@ -76,7 +76,6 @@ const Events = async (client, event, pict) => {
     const welcomeImage = groupSettings?.welcome_image || '';
     const welcomeUsePp = groupSettings?.welcome_use_pp === true || groupSettings?.welcome_use_pp === 1;
 
-
     let sudoUsers = [];
     try { sudoUsers = await getSudoUsers(); } catch {}
     const currentDevs = Array.isArray(sudoUsers) ? sudoUsers.map(v => normalizeJid(v)) : [];
@@ -218,7 +217,6 @@ Auto-promoted to admin.`)}`,
                 : null;
             const authorDisplay = nAuthor ? (_num(nAuthor) || nAuthor.split("@")[0].split(":")[0]) : '';
 
-
             if (isProtected(participantObj)) {
                 try { await client.groupParticipantsUpdate(event.id, [nParticipant], "promote"); } catch {}
                 await client.sendMessage(event.id, {
@@ -261,7 +259,6 @@ Protected user — re-promoted automatically.
                 ? (resolveTargetJid(authorJidRaw, metadata.participants) || normalizeJid(authorJidRaw))
                 : null;
             const authorDisplay = nAuthor ? (_num(nAuthor) || nAuthor.split("@")[0].split(":")[0]) : '';
-
 
             if (isProtected(authorJidRaw)) return;
 

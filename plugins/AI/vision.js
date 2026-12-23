@@ -1,7 +1,6 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-
 import { legacyCard } from '../../lib/brand.js';
 
 export default async (context) => {

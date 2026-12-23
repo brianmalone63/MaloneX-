@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { herokuAppName, getHerokuApiKey } from '../../config/settings.js';
-import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js'; 
+import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
@@ -41,7 +41,7 @@ Example: ${prefix}setvar MYCODE=254`)}`);
                     await sendInteractive(client, m, `${legacyCard(`SETVAR`, `${varName} updated to "${value}"
 Wait 2min for bot to restart, be patient.`)}`);
                 } else {
-                    await sendInteractive(client, m, "Failed to update the config variable. Try again.\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*");
+                    await sendInteractive(client, m, "Failed to update the config variable. Try again.\n> 👑 *MaloneX*");
                 }
             } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

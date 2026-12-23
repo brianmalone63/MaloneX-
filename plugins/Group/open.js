@@ -33,7 +33,6 @@ Use .open to cancel & open now.`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             m.reply(`Failed to open group: ${e.message?.slice(0, 60)}
-━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`);
         }
     });

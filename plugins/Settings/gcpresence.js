@@ -64,4 +64,3 @@ Also works: enable/disable, true/false`
           ));
       });
   };
-  

@@ -23,14 +23,14 @@ export default {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`BRAT VID`, `Text required.
-@`)}` + m.sender.split('@')[0] + '!\nExample: ' + prefix + 'bratvid hello\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*', { mentions: [m.sender] });
+@`)}` + m.sender.split('@')[0] + '!\nExample: ' + prefix + 'bratvid hello\n> 👑 *MaloneX*', { mentions: [m.sender] });
         }
 
         try {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
             const apiUrl = `https://api.nexray.eu.cc/maker/bratvid?text=${encodeURIComponent(text)}`;
-            
+
             const videoResponse = await axios.get(apiUrl, {
                 responseType: 'arraybuffer',
                 headers: {

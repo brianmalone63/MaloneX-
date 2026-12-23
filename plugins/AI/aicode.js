@@ -2,7 +2,6 @@ import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { groqChat } from '../../lib/groqChat.js';
 
-
 import { legacyCard } from '../../lib/brand.js';
 
   export default async (context) => {
@@ -68,4 +67,3 @@ ${code}`)}`);
           sendInteractive(client, m, `${legacyCard(`ERROR`, `Code generation failed. ${error.message}`)}`);
       }
   };
-  

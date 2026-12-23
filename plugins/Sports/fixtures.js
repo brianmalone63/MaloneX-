@@ -30,7 +30,7 @@ Example: .fixtures kpl`)}`);
 `;
             matches.slice(0, 12).forEach(mt => { body += `${formatMatch(mt)}
 `; });
-            return sendInteractive(client, m, `${legacyCard(`FIXTURES`, `${body}━━━━━━━━━━━━━━━━━━━━`)}`);
+            return sendInteractive(client, m, `${legacyCard(`FIXTURES`, `${body}━━━━━━━━━━`)}`);
         } catch (err) {
             console.error('Fixtures error:', err.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

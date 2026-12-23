@@ -21,7 +21,6 @@ ${list}`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `Failed to fetch blocklist: ${e.message?.slice(0, 60)}
-━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`);
         }
     });

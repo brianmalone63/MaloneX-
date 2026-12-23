@@ -8,7 +8,6 @@ export default async (context) => {
         const { client, m } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-
 const response = await client.groupRequestParticipantsList(m.chat);
 
 if (response.length === 0) {
@@ -16,12 +15,12 @@ if (response.length === 0) {
     return m.reply(`${legacyCard(`REQUESTS`, `There are no pending join requests.`)}`);
 }
 
-let jids = ''; 
+let jids = '';
 
 response.forEach((participant, index) => {
     jids +='+' + participant.jid.split('@')[0];
     if (index < response.length - 1) {
-        jids += '\n'; 
+        jids += '\n';
     }
 });
 
@@ -31,8 +30,7 @@ Use .approve-all or .reject-all
 for everyone, .approve <code>
 e.g. .approve 254 for one country,
 or .approverandom <amount>
-e.g. .approverandom 300 random ones.`)}`); 
-
+e.g. .approverandom 300 random ones.`)}`);
 
 })
 

@@ -19,7 +19,7 @@ export default {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`IQC`, `What am i, a mind reader?
-@`)}` + m.sender.split('@')[0] + '! you forgot the text, genius.\nExample: ' + prefix + invoked + ' Hello MaloneX\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*', { mentions: [m.sender] });
+@`)}` + m.sender.split('@')[0] + '! you forgot the text, genius.\nExample: ' + prefix + invoked + ' Hello MaloneX\n> 👑 *MaloneX*', { mentions: [m.sender] });
         }
 
         try {
@@ -27,7 +27,7 @@ export default {
 
             const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const apiUrl = `https://api.deline.web.id/maker/iqc?text=${encodeURIComponent(text)}&chatTime=${encodeURIComponent(currentTime)}&statusBarTime=${encodeURIComponent(currentTime)}`;
-            
+
             const imageResponse = await axios.get(apiUrl, {
                 responseType: 'arraybuffer',
                 headers: {

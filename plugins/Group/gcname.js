@@ -52,4 +52,3 @@ import { legacyCard } from '../../lib/brand.js';
       });
     }
   };
-  

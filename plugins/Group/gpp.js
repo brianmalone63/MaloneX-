@@ -14,25 +14,25 @@ export default async (context) => {
         const { client, m, text, isBotAdmin, IsGroup } = context;
         const quoted = context.quoted || m.quoted;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-        
+
         if (!IsGroup) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, formatStylishReply("This command only works in groups."));
         }
-        
+
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, formatStylishReply("I need to be *admin* to change group picture. Please make me admin first."));
         }
-        
+
         const isAdmin = m.isAdmin;
         if (!isAdmin) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, formatStylishReply("You're not admin!"));
         }
-        
+
         let imageBuffer;
-        
+
         if (quoted && (quoted.mimetype?.startsWith('image/') || quoted.mtype === 'imageMessage' || quoted.msg?.mimetype?.startsWith('image/') || quoted.message?.imageMessage)) {
             try {
                 imageBuffer = await quoted.download();
@@ -53,12 +53,12 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, formatStylishReply("Send or reply with image"));
         }
-        
+
         if (!imageBuffer) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, formatStylishReply("Invalid image"));
         }
-        
+
         try {
             await client.updateProfilePicture(m.chat, imageBuffer);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

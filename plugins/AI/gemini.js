@@ -2,7 +2,6 @@ import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { groqChat } from '../../lib/groqChat.js';
 
-
 import { legacyCard } from '../../lib/brand.js';
 
   export default async (context) => {
@@ -52,4 +51,3 @@ Example: ${prefix}gemini What is AI?`)}`);
           return sendInteractive(client, m, `${legacyCard(`ERROR`, `Gemini crashed. ${error.message}`)}`);
       }
   };
-  

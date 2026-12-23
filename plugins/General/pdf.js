@@ -40,4 +40,3 @@ Example: ${prefix}pdf Hello world this is my document`)}`);
           }
       }
   };
-  

@@ -66,7 +66,6 @@ Sticker counts:
                 mentions.push(u.jid);
             });
             text += `
-━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`;
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});

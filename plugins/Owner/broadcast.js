@@ -19,20 +19,19 @@ if (!m.isGroup) {
 This command is meant for groups.`)}`);
 }
 
-let getGroups = await client.groupFetchAllParticipating() 
-         let groups = Object.entries(getGroups) 
-             .slice(0) 
-             .map(entry => entry[1]) 
-         let res = groups.map(v => v.id) 
+let getGroups = await client.groupFetchAllParticipating()
+         let groups = Object.entries(getGroups)
+             .slice(0)
+             .map(entry => entry[1])
+         let res = groups.map(v => v.id)
 
 await sendInteractive(client, m, `${legacyCard(`BROADCAST`, `Sending broadcast message...`)}`)
 
-for (let i of res) { 
-
+for (let i of res) {
 
 let txt = `${legacyCard(`BROADCAST`, `Message: ${text}
 
-Written by: ${pushname}`)}` 
+Written by: ${pushname}`)}`
 
 await client.sendMessage(i, {
                  image: {

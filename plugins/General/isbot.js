@@ -56,13 +56,13 @@ const runChecks = (id, rawKeyJid, resolvedSender, mtype) => {
 
     const isBotId = (id.startsWith('3EB0') || id.startsWith('BAE5')) && id.length <= 24;
     const isBotSender = resolvedNum.length > 13 || (resolvedSender || '').endsWith('@bot');
-    
+
     let isBot = isBotId || isBotSender;
-    
+
     if (mtype === 'conversation') {
         isBot = false;
     }
-    
+
     const isUseDevice = getDeviceId(rawKeyJid) > 0;
 
     return { tkFail, dvFail, pfFail, idFail, isBot, isUseDevice };

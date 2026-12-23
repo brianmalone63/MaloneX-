@@ -95,4 +95,3 @@ import { legacyCard } from '../../lib/brand.js';
           await client.sendMessage(m.chat, { text: hdr + '```' + ext + '\n' + out + '\n```' });
       }
   };
-  

@@ -46,7 +46,7 @@ Quote a valid image.`)}`);
 
             const mediaBuffer = await q.download();
             const uploadedURL = await uploadToCatbox(mediaBuffer);
-            
+
             const encodedImageUrl = encodeURIComponent(uploadedURL);
             const apiUrl = `https://api.baguss.xyz/api/edits/tobugil?image=${encodedImageUrl}`;
 
@@ -79,7 +79,7 @@ Quote a valid image.`)}`);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
 
             let errorMessage = "Failed to process the image. ";
-            
+
             if (error.message.includes('UPLOAD FAILED')) {
                 errorMessage += "Catbox upload failed.";
             } else if (error.message.includes('timeout')) {

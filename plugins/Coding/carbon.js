@@ -6,7 +6,6 @@ export default async (context) => {
   const { client, m, text, botname } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-
   let cap = `${legacyCard(`CARBON`, `Converted By ${botname}`)}`;
 
   if (m.quoted && m.quoted.text) {

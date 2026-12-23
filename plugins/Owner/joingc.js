@@ -11,7 +11,7 @@ export default async (context) => {
         if (!botname) {
             console.error(`Join-Error: botname missing in context.`);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, 
+            return sendInteractive(client, m,
                 `${legacyCard(`JOINGC`, `
 Missing botname in context.
 Contact the developer.`)}`
@@ -21,7 +21,7 @@ Contact the developer.`)}`
         if (!Owner) {
             console.error(`Join-Error: Owner missing in context.`);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, 
+            return sendInteractive(client, m,
                 `${legacyCard(`JOINGC`, `
 Missing owner in context.
 Contact the developer.`)}`
@@ -33,7 +33,7 @@ Contact the developer.`)}`
 
         if (!raw) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, 
+            return sendInteractive(client, m,
                 `${legacyCard(`USAGE`, `Provide a real group invite link
 or reply to one.
 Example: *${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef..'}*`)}`
@@ -53,7 +53,7 @@ Example: *${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef.
 
         if (!inviteCode) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, 
+            return sendInteractive(client, m,
                 `${legacyCard(`JOINGC`, `
 That ain't a valid link or invite
 code. Don't waste my time.`)}`
@@ -68,7 +68,7 @@ code. Don't waste my time.`)}`
 
             await client.groupAcceptInvite(inviteCode);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, 
+            return sendInteractive(client, m,
                 `${legacyCard(`JOINED`, `Joined: *${subject}*
 Don't spam, or I'll ghost you.
 — ${botname}`)}`
@@ -87,7 +87,7 @@ Don't spam, or I'll ghost you.
 
             if (status === 400 || status === 404) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, 
+                return sendInteractive(client, m,
                     `${legacyCard(`JOINGC`, `
 Group does not exist or the link
 is invalid. Check the link and try again.`)}`
@@ -95,7 +95,7 @@ is invalid. Check the link and try again.`)}`
             }
             if (status === 401) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, 
+                return sendInteractive(client, m,
                     `${legacyCard(`JOINGC`, `
 I was previously removed from that
 group. I can't rejoin using this link.`)}`
@@ -103,7 +103,7 @@ group. I can't rejoin using this link.`)}`
             }
             if (status === 409) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, 
+                return sendInteractive(client, m,
                     `${legacyCard(`JOINGC`, `
 I'm already in that group, genius.
 You trying to confuse me?`)}`
@@ -111,7 +111,7 @@ You trying to confuse me?`)}`
             }
             if (status === 410) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, 
+                return sendInteractive(client, m,
                     `${legacyCard(`JOINGC`, `
 That invite link was reset. Get a
 fresh one and try again.`)}`
@@ -119,7 +119,7 @@ fresh one and try again.`)}`
             }
             if (status === 403) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, 
+                return sendInteractive(client, m,
                     `${legacyCard(`JOINGC`, `
 I don't have permission to join
 that group. Maybe it's private.`)}`
@@ -127,7 +127,7 @@ that group. Maybe it's private.`)}`
             }
             if (status === 500) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, 
+                return sendInteractive(client, m,
                     `${legacyCard(`JOINGC`, `
 That group is full or server error.
 Try later or check the link.`)}`
@@ -136,7 +136,7 @@ Try later or check the link.`)}`
 
             const shortMsg = (error && (error.message || (typeof error === 'string' ? error : 'Unknown error'))) || 'Unknown error';
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, 
+            return sendInteractive(client, m,
                 `${legacyCard(`FAILED`, `Failed to join: ${shortMsg}
 Check the link or try again.`)}`
             );

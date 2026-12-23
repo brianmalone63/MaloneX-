@@ -63,4 +63,3 @@ Since: ${mins} min${mins !== 1 ? 's' : ''} ago`)}`,
   export const setAfk    = (num, reason) => afkMap.set(num, { reason, time: Date.now() });
   export const removeAfk = (num) => afkMap.delete(num);
   export const isAfk     = (num) => afkMap.has(num);
-  

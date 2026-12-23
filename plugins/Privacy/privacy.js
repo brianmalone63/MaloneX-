@@ -9,7 +9,7 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
 const Myself = await client.decodeJid(client.user.id);
-    
+
     const {
                 readreceipts,
                 profile,
@@ -19,7 +19,7 @@ const Myself = await client.decodeJid(client.user.id);
                 groupadd,
                 calladd
         } = await client.fetchPrivacySettings(true);
-        
+
         const fnn = `${legacyCard(`PRIVACY SETTINGS`, `Name: ${client.user.name}
 Online: ${online}
 Profile Picture: ${profile}
@@ -29,13 +29,11 @@ Group Add: ${groupadd}
 Status: ${status}
 Call Add: ${calladd}`)}`;
 
-
 const avatar = await client.profilePictureUrl(Myself, 'image').catch(_ => 'https://telegra.ph/file/b34645ca1e3a34f1b3978.jpg');
 
-await client.sendMessage(m.chat, { image: { url: avatar}, caption: fnn}) 
-
+await client.sendMessage(m.chat, { image: { url: avatar}, caption: fnn})
 
 })
 
 }
-        
+

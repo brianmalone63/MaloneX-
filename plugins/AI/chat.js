@@ -74,4 +74,3 @@ To clear history: ${prefix}chat --reset`)}`);
           sendInteractive(client, m, `${legacyCard(`ERROR`, `${error.message}`)}`);
       }
   };
-  

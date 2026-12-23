@@ -7,7 +7,7 @@ import { legacyCard } from '../../lib/brand.js';
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args } = context;
-        const newStickerWM = args.join(" ") || null;  
+        const newStickerWM = args.join(" ") || null;
 
         let settings = await getSettings();
 

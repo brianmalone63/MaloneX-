@@ -10,11 +10,10 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     try {
-    
+
       let targetUser = null;
       let targetNumber = null;
 
-     
       console.log(`Message context: isGroup=${m.isGroup}, mentionedJid=${JSON.stringify(m.mentionedJid)}, quotedSender=${m.quoted?.sender || 'none'}`);
 
       if (m.isGroup && m.mentionedJid && m.mentionedJid.length > 0) {
@@ -48,7 +47,6 @@ message to run the meter!`)}`);
 Try again.`)}`);
       }
 
-    
       const checkingMsg = await client.sendMessage(
         m.chat,
         {
@@ -57,13 +55,10 @@ Results incoming shortly!`)}`,
           mentions: [targetUser] }
       );
 
-     
       await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 2000));
 
-     
       const percentage = Math.floor(Math.random() * 101);
 
-     
       let roast;
       let emoji;
 

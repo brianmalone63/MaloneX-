@@ -58,7 +58,7 @@ ${categoryList}`)}`);
 Category: ${category}
 Size: ${data.length} chars
 ${aliasNote}│ `)}`;
-            
+
             const encodedData = Buffer.from(JSON.stringify({
                 "response_id": responseId,
                 "sections": [
@@ -142,7 +142,7 @@ ${aliasNote}│ `)}`;
                 }
             };
             const relayOption = {};
-            
+
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await client.relayMessage(m.chat, content, relayOption);
             await client.sendMessage(m.chat, {
@@ -152,9 +152,9 @@ ${aliasNote}│ `)}`;
                 caption: `${legacyCard(`GETCMD`, `📄 ${commandName}.js
 Category: ${category}
 Size: ${data.length} chars
-${aliasNote}━━━━━━━━━━━━━━━━━━━━`)}`
+${aliasNote}━━━━━━━━━━`)}`
             });
-            
+
             fileFound = true;
             break;
         } catch (err) {

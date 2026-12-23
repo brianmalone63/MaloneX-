@@ -12,7 +12,6 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const fmtMsg = (msg) => `${msg}
-━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`;
 
     try {

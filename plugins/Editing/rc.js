@@ -48,4 +48,3 @@ Example: ${prefix}rc make it look like night`)}`);
           }
       }
   };
-  

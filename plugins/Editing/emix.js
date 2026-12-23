@@ -7,14 +7,11 @@ export default async (context) => {
         const { client, m, botname, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-
-
 if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, `${legacyCard(`EMIX`, `No emojis provided?
 Are you braindead?`)}`)
 }
-
 
   const emojis = text.split('+');
 
@@ -32,7 +29,6 @@ them with '+'.`)}`);
     const response = await axios.get(`https://levanter.onrender.com/emix?q=${emoji1}${emoji2}`);
 
     if (response.data.status === true) {
-    
 
       let stickerMess = new Sticker(response.data.result, {
         pack: botname,
@@ -55,6 +51,5 @@ Invalid emoji combination.`)}`);
 the emoji mix.
 ${error}`)}`);
   }
-
 
 }

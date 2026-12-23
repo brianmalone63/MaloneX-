@@ -6,12 +6,9 @@ export default async (context) => {
     const { client, m } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-
-    
     if (m.quoted && m.quoted.text) {
         const forq = m.quoted.text;
 
-       
         const obfuscationResult = Obf.obfuscate(forq, {
             compact: true,
             controlFlowFlattening: true,

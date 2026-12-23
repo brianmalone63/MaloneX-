@@ -25,7 +25,7 @@ export default async (context) => {
 ` +
         `Copy it and stop bugging me.
 ` +
-        `━━━━━━━━━━━━━━━━━━━━
+        `━━━━━━━━━━
 ` +
         `> 👑 *MaloneX*`;
 

@@ -1,5 +1,5 @@
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
-  
+
 import { legacyCard } from '../../lib/brand.js';
 
   async function _dlMedia(client, m) {
@@ -40,7 +40,7 @@ import { legacyCard } from '../../lib/brand.js';
 ` +
                       `Reply to something first, genius.
 ` +
-                      `━━━━━━━━━━━━━━━━━━━━
+                      `━━━━━━━━━━
 ` +
                       `> 👑 *MaloneX*`
               });
@@ -87,4 +87,3 @@ import { legacyCard } from '../../lib/brand.js';
           }
       }
   };
-  

@@ -27,8 +27,7 @@ try {
                 ppuser = 'https://telegra.ph/file/9521e9ee2fdbd0d6f4f1c.jpg'
             }
                         result = await canvacord.Canvacord.wasted(ppuser);
-        } 
-
+        }
 
         let sticker = new Sticker(result, {
             pack: `Triggred`,

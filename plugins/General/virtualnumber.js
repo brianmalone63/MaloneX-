@@ -11,7 +11,7 @@ const fmt = (msg) => `${legacyCard(`VIRTUAL NUMBER`, `${msg}`)}`;
 
 const sendGachaResult = async (client, m, nomor, negara, bendera, prefix) => {
     const title =
-        `*GACHA VIRTUAL NUMBER* 
+        `*GACHA VIRTUAL NUMBER*
 
 ` +
         `◦ Number :
@@ -109,7 +109,7 @@ _No new OTPs received yet._`;
         .setThumbnail(THUMB)
         .addButton('🔄 Re-check OTP', `${prefix}virtualnumber otp ${nomor}`)
         .addButton('🆕 New Number', `${prefix}virtualnumber`);
-    
+
     await btnV2.send(m.chat, { userJid: client.user.id, quoted: m });
 };
 

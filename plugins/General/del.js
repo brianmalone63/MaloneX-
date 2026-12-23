@@ -17,7 +17,7 @@ export default {
 
       const isGroup = m.chat?.endsWith('@g.us');
       const userNumber = m.sender.split('@')[0];
-      
+
       const deleteKey = {
         remoteJid: m.chat,
         fromMe: m.quoted.fromMe || false,

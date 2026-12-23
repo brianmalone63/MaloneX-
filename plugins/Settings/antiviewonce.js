@@ -25,7 +25,7 @@ export default async (context) => {
                 const action = _ON.has(value);
                 if (settings.antiviewonce === action) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return await sendInteractive(client, m, fmt('ANTIVIEWONCE', `Antiviewonce is already ${value.toUpperCase()}, genius. 
+                    return await sendInteractive(client, m, fmt('ANTIVIEWONCE', `Antiviewonce is already ${value.toUpperCase()}, genius.
 
 📌 Usage: ${prefix}antiviewonce on | ${prefix}antiviewonce off`));
                 }

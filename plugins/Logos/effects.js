@@ -48,13 +48,13 @@ for (const eff of EFFECTS) {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
                 if (!text) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return sendInteractive(client, m, 
+                    return sendInteractive(client, m,
                         `${legacyCard(`${effect.label}`, `Usage: ${prefix}${effect.name} YourText`)}`
                     );
                 }
                 if (text.length > 50) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return sendInteractive(client, m, 'Text too long. Max 50 chars.\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*');
+                    return sendInteractive(client, m, 'Text too long. Max 50 chars.\n> 👑 *MaloneX*');
                 }
                 try {
                     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });

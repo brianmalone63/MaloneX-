@@ -22,7 +22,7 @@ Example: ${prefix}web2zip https://example.com`)}`);
         }
 
         const apiUrl = `https://api.nexray.web.id/tools/webtozip?url=${encodeURIComponent(url)}`;
-        
+
         const response = await axios.get(apiUrl, {
             headers: {
                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -36,7 +36,7 @@ Example: ${prefix}web2zip https://example.com`)}`);
         }
 
         const result = response.data.result;
-        
+
         if (result.error && result.error.text !== '-') {
             throw new Error(`Service error: ${result.error.text}`);
         }

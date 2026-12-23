@@ -54,7 +54,7 @@ Copy this ID: \`${groupId}\``);
                 }
                 await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, `${legacyCard(`ERROR`, `Where\\\`s the link?
-Example: `)}` + prefix + "checkid https://chat.whatsapp.com/xxxxx\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*");
+Example: `)}` + prefix + "checkid https://chat.whatsapp.com/xxxxx\n> 👑 *MaloneX*");
             }
 
             await client.sendMessage(m.chat, { react: { text: `⌛`, key: m.reactKey } });

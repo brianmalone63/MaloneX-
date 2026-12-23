@@ -40,7 +40,7 @@ export default async (client, m) => {
                     const caption = `${legacyCard(`VIEW ONCE RETRIEVED`, `Sender: @${senderNum}
 Chat: ${chatType}
 Time: ${ts}
-${extra ? '│ Caption: ' + extra + '\n' : ''}│ 
+${extra ? '│ Caption: ' + extra + '\n' : ''}│
 Retrieved automatically.`)}`;
 
                     if (result.type === 'image') {

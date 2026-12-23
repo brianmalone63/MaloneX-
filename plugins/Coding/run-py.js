@@ -6,7 +6,6 @@ export default async (context) => {
     const { client, m } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-
     if (m.quoted && m.quoted.text) {
         const code = m.quoted.text;
 
@@ -25,7 +24,7 @@ ${result.stderr ? '│ stderr: ' + result.stderr : ''}`)}`);
 
 runCode();
 
-} else { 
+} else {
 
 sendInteractive(client, m, `${legacyCard(`PYTHON COMPILER`, `Quote a valid and short Python code
 to compile, you absolute walnut.`)}`)

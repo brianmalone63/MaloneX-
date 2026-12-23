@@ -79,7 +79,7 @@ Available styles (1-${totalStyles}):`)}`;
         if (styled) preview += `${i + 1}. ${styled}
 `;
       }
-      preview += `━━━━━━━━━━━━━━━━━━━━`;
+      preview += `━━━━━━━━━━`;
       await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
       return client.sendMessage(m.chat, { text: preview });
     }

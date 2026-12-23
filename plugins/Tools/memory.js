@@ -54,11 +54,10 @@ import { legacyCard } from '../../lib/brand.js';
 ` +
               `💻 Platform:   ${process.platform}
 ` +
-              `━━━━━━━━━━━━━━━━━━━━
+              `━━━━━━━━━━
 ` +
               `> 👑 *MaloneX*`;
 
           await sendInteractive(client, m, msg);
       }
   };
-  

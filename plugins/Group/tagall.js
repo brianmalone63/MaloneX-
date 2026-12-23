@@ -8,7 +8,6 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     if (!m.isGroup) return sendInteractive(client, m, `Command meant for groups.
-━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`);
 
     const resolveParticipantJid = (p, participants) => {
@@ -26,7 +25,7 @@ export default async (context) => {
             `Message: ${text ? text : 'Yo, listen up!'}`,
             ``,
             ...mentions.map(id => `@${id.split('@')[0]}`),
-            `━━━━━━━━━━━━━━━━━━━━
+            `━━━━━━━━━━
 > 👑 *MaloneX*`
         ].join('\n');
         await client.sendMessage(m.chat, { text: txt, mentions });
@@ -34,7 +33,6 @@ export default async (context) => {
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         await sendInteractive(client, m, `Failed to tag participants.
-━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`);
     }
 };
