@@ -74,7 +74,7 @@ export default {
     } catch (e) {
       console.error('aio error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('ALL IN ONE', `Failed: ${e.message || e}`));
+      return sendInteractive(client, m, box('ALL IN ONE', `Could not fetch that media right now. Please try again later.`));
     }
   }
 };

@@ -37,7 +37,7 @@ export default {
     } catch (e) {
       console.error('threads error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      sendInteractive(client, m, fmt(`Failed: ${e.message}`));
+      sendInteractive(client, m, fmt(`Could not fetch that media right now. Please try again later.`));
     }
   }
 };

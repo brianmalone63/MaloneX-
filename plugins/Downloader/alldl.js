@@ -60,6 +60,6 @@ export default async (context) => {
   } catch (e) {
     console.error('alldl error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed: ${e.message}`)}`);
+    sendInteractive(client, m, `${legacyCard(`ERROR`, `Could not fetch that media right now. Please try again later.`)}`);
   }
 };

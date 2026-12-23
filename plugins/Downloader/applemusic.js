@@ -1,5 +1,5 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
-import { resolveNexrayDownload, mediaBuffer } from '../../lib/downloaderChain.js';
+import { resolveAppleMusic, mediaBuffer } from '../../lib/downloaderChain.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
@@ -16,14 +16,14 @@ export default async (context) => {
     return sendInteractive(client, m, fmt("That's not an Apple Music link."));
   }
   try {
-    const media = await resolveNexrayDownload('/downloader/applemusic', text.trim(), { prefer: 'audio', timeout: 90000 });
+    const media = await resolveAppleMusic(text.trim());
     const buf = await mediaBuffer(media);
-    const title = media.raw?.name || media.title || 'Apple Music';
+    const title = media.title || media.raw?.name || 'Apple Music';
     await client.sendMessage(m.chat, { audio: buf, mimetype: 'audio/mpeg', ptt: false, fileName: `${title.slice(0, 60)}.mp3` });
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
   } catch (e) {
     console.error('applemusic error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, fmt(`Failed: ${e.message}`));
+    sendInteractive(client, m, fmt('Could not fetch that track right now. Try another Apple Music link.'));
   }
 };

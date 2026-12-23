@@ -30,6 +30,6 @@ export default async (context) => {
   } catch (e) {
     console.error('igdl error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, `${legacyCard(`IGDL`, `Failed: ${e.message}`)}`);
+    sendInteractive(client, m, `${legacyCard(`IGDL`, `Could not fetch that media right now. Please try again later.`)}`);
   }
 };

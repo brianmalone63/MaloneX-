@@ -31,7 +31,7 @@ export default {
     } catch (e) {
       console.error('ytmp3 error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      await sendInteractive(client, m, fmt(`Failed: ${e.message || e}`));
+      await sendInteractive(client, m, fmt(`Could not fetch that media right now. Please try again later.`));
     }
   }
 };

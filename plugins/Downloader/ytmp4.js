@@ -42,8 +42,7 @@ export default {
     } catch (e) {
       console.error('ytmp4 error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      await sendInteractive(client, m, fmt(`YouTube MP4 download failed.
-${e.message || e}`));
+      await sendInteractive(client, m, fmt(`YouTube MP4 download failed. Could not fetch that media right now. Please try again later.`));
     }
   }
 };

@@ -43,7 +43,7 @@ Author: @${data.data.author?.unique_id || 'unknown'}`) : undefined
     } catch (e) {
       console.error('ttimg error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('TIKTOK IMAGES', `Failed: ${e.message || e}`));
+      return sendInteractive(client, m, box('TIKTOK IMAGES', `Could not fetch that media right now. Please try again later.`));
     }
   }
 };

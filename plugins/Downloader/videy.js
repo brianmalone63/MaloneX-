@@ -32,7 +32,7 @@ export default {
     } catch (e) {
       console.error('videy error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('VIDEY', `Failed: ${e.message || e}`));
+      return sendInteractive(client, m, box('VIDEY', `Could not fetch that media right now. Please try again later.`));
     }
   }
 };
