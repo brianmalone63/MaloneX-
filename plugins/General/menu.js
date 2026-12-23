@@ -23,6 +23,8 @@ const getTimeGreeting = () => {
 };
 
 const HOSTING_URL = 'https://brian.pairsite.space/';
+// Official MaloneX WhatsApp Channel — main menu external URL button.
+const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbCcAAb8qIzqHrnMWM0h';
 
 const locationQuoted = (pushName) => ({
     key: { participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' },
@@ -251,6 +253,15 @@ Text after "${commandName}" was ignored.
                                 })
                             },
                             {
+                                name: 'cta_url',
+                                buttonParamsJson: JSON.stringify({
+                                    display_text: '📢 WhatsApp Channel',
+                                    url: CHANNEL_URL,
+                                    merchant_url: CHANNEL_URL,
+                                    has_multiple_buttons: true
+                                })
+                            },
+                            {
                                 name: 'single_select',
                                 buttonParamsJson: JSON.stringify({
                                     title: 'Browse Categories',
@@ -310,7 +321,19 @@ Text after "${commandName}" was ignored.
                .setThumbnail(menuPict)
                .addButton('𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', `${prefix}fullmenu`)
                .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${prefix}settings`)
-               .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`);
+               .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`)
+               .setContextInfo({
+                   externalAdReply: {
+                       title: '📢 WhatsApp Channel',
+                       body: BRAND.tagline,
+                       mediaType: 1,
+                       thumbnail: menuPict,
+                       mediaUrl: CHANNEL_URL,
+                       sourceUrl: CHANNEL_URL,
+                       showAdAttribution: false,
+                       renderLargerThumbnail: true
+                   }
+               });
             await btnV2.send(m.chat, { userJid: client.user.id, mentions: [m.sender] });
         } catch {
             try {
@@ -340,6 +363,14 @@ Text after "${commandName}" was ignored.
                                         display_text: 'GitHub Repo',
                                         url: BRAND.repo,
                                         merchant_url: BRAND.repo
+                                    })
+                                },
+                                {
+                                    name: 'cta_url',
+                                    buttonParamsJson: JSON.stringify({
+                                        display_text: '📢 WhatsApp Channel',
+                                        url: CHANNEL_URL,
+                                        merchant_url: CHANNEL_URL
                                     })
                                 },
                                 {
