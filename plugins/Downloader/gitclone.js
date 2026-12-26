@@ -26,5 +26,4 @@ export default async (context) => {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
       sendInteractive(client, m, `${legacyCard(`ERROR`, `Git clone failed. Skill issue.`)}`)
   }
-
   }

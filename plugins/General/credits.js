@@ -39,7 +39,8 @@ Pairing: https://brian.pairsite.space/`)}`;
 
     await client.sendMessage(m.chat, {
       text: replyText,
-      footer: `👑 *MaloneX*`,
+      footer: `
+`,
       viewOnce: true
     });
   } catch (error) {

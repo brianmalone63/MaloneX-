@@ -18,7 +18,6 @@ export default {
                 `[${i+1}] ${(a.title?.rendered||'').replace(/&amp;/g,'&').replace(/&#8217;/g,"'").replace(/&#8216;/g,"'")}
     🔗 ${a.link||''}`
             ).join(`
-
 `);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`TECH NEWs`, `

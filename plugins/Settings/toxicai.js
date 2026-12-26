@@ -53,7 +53,6 @@ ${body}`)}`;
 Options:
 ${prefix}maloneai on
 ${prefix}maloneai off`)}`);
-
         } catch {
             client.sendMessage(m.chat, { text: fmt('MALONEAGENT', 'something broke. try again.') });
         }

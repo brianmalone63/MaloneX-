@@ -123,7 +123,6 @@ export default {
 
             const report =
                 `*ISBOT CHECKER*
-
 ` +
                 `*Target*
 ` +
@@ -140,7 +139,6 @@ export default {
                 `- Message ID : ${id || 'N/A'}
 ` +
                 `- ID Length : ${id.length}
-
 ` +
                 `*Engine*
 ` +
@@ -151,19 +149,16 @@ export default {
                 `- PF Check : ${fmtCheck(pfFail)}
 ` +
                 `- ID Check : ${fmtCheck(idFail)}
-
 ` +
                 `*Detection*
 ` +
                 `- isUseDevice : ${isUseDevice}
 ` +
                 `- isBot : ${isBot}
-
 ` +
                 `*Verdict*
 ` +
                 `${verdict}
-
 ` +
                 `#${id || 'UNKNOWN'}`;
 

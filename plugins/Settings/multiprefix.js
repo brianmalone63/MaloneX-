@@ -46,7 +46,6 @@ export default async (context) => {
 Options:
 ${prefix}multiprefix on
 ${prefix}multiprefix off`)}`);
-
         } catch (err) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

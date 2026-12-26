@@ -96,7 +96,6 @@ Compress it, you hoarder.`)}`);
 Look at this weeb result.`)}`,
                 mentions: [m.sender]
             });
-
         } catch (err) {
             console.error('ToAnime Error:', err.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

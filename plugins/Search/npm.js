@@ -30,10 +30,10 @@ export default {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                 return sendInteractive(client, m, `No packages found for "${query}".
 Your search skills are as bad as your life choices.
-> 👑 *MaloneX*`);
+`);
             }
 
-            let resultText = `${legacyCard(`NPM SEARCH`, ``)}`;
+            let resultText = ``;
 
             objects.forEach((obj, index) => {
                 const pkg = obj.package;
@@ -42,7 +42,6 @@ Your search skills are as bad as your life choices.
                 if (pkg.description) resultText += `  ${pkg.description.slice(0, 60)}
 `;
                 resultText += `  npmjs.com/package/${pkg.name}
-
 `;
             });
 
@@ -55,7 +54,6 @@ Your search skills are as bad as your life choices.
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await sendInteractive(client, m, resultText);
-
         } catch (error) {
             console.error('NPM search error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

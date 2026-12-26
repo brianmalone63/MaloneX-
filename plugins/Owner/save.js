@@ -33,16 +33,7 @@ import { legacyCard } from '../../lib/brand.js';
 
           if (!m.quoted) {
               return client.sendMessage(m.chat, {
-                  text:
-                      `` +
-                      `${legacyCard(`SAVE`, ``)}` +
-                      `
-` +
-                      `Reply to something first, genius.
-` +
-                      `━━━━━━━━━━
-` +
-                      `> 👑 *MaloneX*`
+                  text: `Reply to something first, genius.`
               });
           }
 

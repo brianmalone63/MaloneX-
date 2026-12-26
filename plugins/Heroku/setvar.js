@@ -41,7 +41,7 @@ Example: ${prefix}setvar MYCODE=254`)}`);
                     await sendInteractive(client, m, `${legacyCard(`SETVAR`, `${varName} updated to "${value}"
 Wait 2min for bot to restart, be patient.`)}`);
                 } else {
-                    await sendInteractive(client, m, "Failed to update the config variable. Try again.\n> 👑 *MaloneX*");
+                    await sendInteractive(client, m, "Failed to update the config variable. Try again.");
                 }
             } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

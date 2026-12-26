@@ -25,7 +25,6 @@ export default {
                 image: { url: data.message },
                 caption: `${legacyCard(`NSFW`, `NSFW result.`)}`
             });
-
         } catch (error) {
             console.error('Boobs error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

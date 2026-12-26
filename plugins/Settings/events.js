@@ -68,7 +68,6 @@ export default async (context) => {
 Options:
 ${prefix}events on
 ${prefix}events off`)}`);
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error('MaloneX: Error in events.js:', error.stack);

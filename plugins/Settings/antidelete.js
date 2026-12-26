@@ -53,7 +53,6 @@ export default async (context) => {
 Options:
 ${prefix}antidelete on
 ${prefix}antidelete off`)}`);
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await client.sendMessage(

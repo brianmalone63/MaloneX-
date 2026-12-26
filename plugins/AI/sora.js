@@ -35,7 +35,6 @@ Example: ${prefix}sora a dragon flying over Tokyo`)}`);
                 caption: `${legacyCard(`SORA AI SCENE`, `Prompt: ${prompt}
 Resolution: 1280×720`)}`
             });
-
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             await sendInteractive(client, m, `${legacyCard(`FAILED`, `Could not generate scene.

@@ -22,5 +22,4 @@ I need admin privileges.`)}`);
                  await client.groupParticipantsUpdate(m.chat,  [m.sender], 'promote');
  sendInteractive(client, m, `${legacyCard(`PROMOTED`, `Promoted. Now you have power.`)}`);
           })
-
 }

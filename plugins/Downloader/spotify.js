@@ -52,7 +52,6 @@ export default {
         fileName: `${filename.replace(/[<>:"/\\|?*]/g, '_')}.mp3`,
         caption: `${legacyCard(`SPOTIFY`, `${filename} - ${artist}`)}`
       });
-
     } catch (error) {
       console.error('Spotify error:', error);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

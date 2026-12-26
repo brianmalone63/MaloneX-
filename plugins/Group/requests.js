@@ -31,7 +31,5 @@ for everyone, .approve <code>
 e.g. .approve 254 for one country,
 or .approverandom <amount>
 e.g. .approverandom 300 random ones.`)}`);
-
 })
-
 }

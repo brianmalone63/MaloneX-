@@ -38,10 +38,9 @@ Example: ${prefix}imagine a cat playing football`)}`,
                 {
                     image: buffer,
                     caption: `${legacyCard(`AI IMAGE`, `Prompt: ${prompt}
-Powered by ${botname}`)}`
+`)}`
                 }
             );
-
         } catch (error) {
             console.error('Imagine command error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

@@ -23,7 +23,7 @@ export default async (context) => {
         if (!numberToUnban) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await sendInteractive(client, m, `Provide a valid number or quote a user, genius.
-> 👑 *MaloneX*`);
+`);
         }
 
         const bannedUsers = await getBannedUsers();
@@ -31,7 +31,7 @@ export default async (context) => {
         if (!bannedUsers.includes(numberToUnban)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await sendInteractive(client, m, `This user wasn't even banned. What are you doing?
-> 👑 *MaloneX*`);
+`);
         }
 
         await unbanUser(numberToUnban);

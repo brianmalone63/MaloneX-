@@ -29,7 +29,7 @@ New link: ${newLink}`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `Failed to revoke link: ${e.message?.slice(0, 60)}
-> 👑 *MaloneX*`);
+`);
         }
     });
 };

@@ -42,7 +42,6 @@ export default async (context) => {
 
 To turn ON:  ${prefix}antiviewonce on
 To turn OFF: ${prefix}antiviewonce off`)}`);
-
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, fmt('ANTIVIEWONCE', `Something broke: ${error.message || 'Try again later.'}`));

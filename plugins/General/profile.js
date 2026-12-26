@@ -67,7 +67,6 @@ ${displayName}`)}`,
                   mentions: targetUser !== m.sender ? [targetUser] : []
               });
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-
           } catch (error) {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
               console.error('Profile error:', error);

@@ -106,7 +106,6 @@ short video.`)}`);
                 const stickerBuffer = await sticker.toBuffer();
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 await client.sendMessage(m.chat, { sticker: stickerBuffer });
-
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 console.error(`Sticker error: ${error.message}`);

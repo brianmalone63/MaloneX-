@@ -39,9 +39,8 @@ Example: .codegen Check for prime number|JavaScript`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        sendInteractive(client, m, `${legacyCard(`CODEGEN (${language})`, ``)}` + "```" + language.toLowerCase() + "\n" + data.trim() + "\n```" + `
-> 👑 *MaloneX*`);
-
+        sendInteractive(client, m, `` + "```" + language.toLowerCase() + "\n" + data.trim() + "\n```" + `
+`);
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         console.error(error);

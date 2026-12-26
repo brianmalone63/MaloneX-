@@ -163,7 +163,6 @@ Or reply to a message containing a URL.`)}`);
                     fileName,
                     ptt: false
                 });
-
             } else if (mimeInfo?.type === 'video') {
                 await client.sendMessage(m.chat, {
                     video: buffer,
@@ -172,7 +171,6 @@ Or reply to a message containing a URL.`)}`);
                     caption: `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
 Size: ${(buffer.length / 1024 / 1024).toFixed(2)} MB`)}`
                 });
-
             } else if (mimeInfo?.type === 'image') {
                 await client.sendMessage(m.chat, {
                     image: buffer,
@@ -180,7 +178,6 @@ Size: ${(buffer.length / 1024 / 1024).toFixed(2)} MB`)}`
 Type: ${contentType.split(';')[0]}
 Size: ${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
-
             } else if (mimeInfo?.type === 'document') {
                 await client.sendMessage(m.chat, {
                     document: buffer,
@@ -190,7 +187,6 @@ Size: ${(buffer.length / 1024).toFixed(2)} KB`)}`
 Type: ${contentType.split(';')[0]}
 Size: ${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
-
             } else if (mimeInfo?.type === 'json') {
                 let pretty;
                 try { pretty = JSON.stringify(JSON.parse(buffer.toString()), null, 2); } catch { pretty = buffer.toString(); }
@@ -208,7 +204,6 @@ Type: JSON
 
 ${pretty}`)}`);
                 }
-
             } else if (mimeInfo?.type === 'html') {
                 const html = buffer.toString();
                 const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
@@ -219,7 +214,6 @@ Status: ${response.status}
 Type: HTML
 Title: ${title}
 Preview: ${plain}...`)}`);
-
             } else if (mimeInfo?.type === 'text') {
                 const text = buffer.toString();
                 if (text.length > 3000) {
@@ -236,7 +230,6 @@ Type: Plain Text
 
 ${text}`)}`);
                 }
-
             } else {
                 const ext = (contentType.split('/')[1] || 'bin').split(';')[0].trim();
                 await client.sendMessage(m.chat, {
@@ -250,7 +243,6 @@ Size: ${(buffer.length / 1024).toFixed(2)} KB`)}`
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             console.error('Fetch command error:', error);

@@ -74,7 +74,7 @@ Try a different search term.`)}`);
     const top = packs.slice(0, 10);
     globalThis.stickerlySession[m.sender] = { chat: m.chat, packs: top, expiresAt: Date.now() + 5 * 60 * 1000 };
 
-    let list = `${legacyCard(`STICKERSEARCH`, ``)}`;
+    let list = ``;
     top.forEach((v, i) => {
       list += `${i + 1}. ${v.name}
    Author: ${v.author} • Stickers: ${v.count}
@@ -82,7 +82,7 @@ Try a different search term.`)}`);
     });
     list += `
 Reply with a number (1-${top.length}) to send that pack.
-> 👑 *MaloneX*`;
+`;
 
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     await sendInteractive(client, m, list);

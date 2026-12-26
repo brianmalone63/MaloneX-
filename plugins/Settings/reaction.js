@@ -12,7 +12,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const fmtMsg = (msg) => `${msg}
-> 👑 *MaloneX*`;
+`;
 
     try {
       const settings = await getSettings();
@@ -49,7 +49,6 @@ ${prefix}reaction random
 ${prefix}reaction ❤️
 ${prefix}reaction 🔥
 ${prefix}reaction 😂`)}`);
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error('Reaction command error:', error);

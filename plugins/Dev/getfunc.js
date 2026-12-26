@@ -61,7 +61,6 @@ ${data}
 Folder: features/
 Size: ${data.length} chars`)}`
         });
-
     } catch (err) {
         if (err.code === 'ENOENT') {
             let files = [];

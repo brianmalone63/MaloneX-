@@ -49,7 +49,6 @@ export default async (context) => {
 Options:
 ${prefix}stealth on
 ${prefix}stealth off`)}`);
-
         } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

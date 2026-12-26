@@ -15,7 +15,7 @@ export default async (context) => {
     let fids = await axios.get(`http://www.omdbapi.com/?apikey=742b2d09&t=${text}&plot=full`);
     let imdbt = "";
 
-    imdbt += `${legacyCard(`MOVIE SEARCH`, ``)}`;
+    imdbt += ``;
     imdbt += "🎬 Title       : " + fids.data.Title + "\n";
     imdbt += "📅 Year        : " + fids.data.Year + "\n";
     imdbt += "⭐ Rated       : " + fids.data.Rated + "\n";

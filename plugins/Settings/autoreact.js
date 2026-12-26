@@ -77,7 +77,6 @@ React everywhere:  ${prefix}autoreact on
 React in DMs only:   ${prefix}autoreact dm
 React in groups only: ${prefix}autoreact gc
 Turn OFF: ${prefix}autoreact off`)}`);
-
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, fmt('AUTOREACT', `Something broke: ${error.message || 'Try again later.'}`));

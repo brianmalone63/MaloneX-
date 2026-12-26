@@ -58,7 +58,6 @@ export default {
             } catch {
                 await sendInteractive(client, m, resultText);
             }
-
         } catch (err) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             sendInteractive(client, m, `${legacyCard(`UPLOAD ERROR`, `Upload failed, try again.`)}`);

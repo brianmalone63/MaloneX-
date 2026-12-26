@@ -61,6 +61,5 @@ export default async (context) => {
 Options:
 ${prefix}antitag on
 ${prefix}antitag off`)}`);
-
     });
 };

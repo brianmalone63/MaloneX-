@@ -89,7 +89,6 @@ ${transcribed}
 
 _You're welcome. Now learn to type
 next time._`)}`);
-
         } catch (error) {
             console.error('STT error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

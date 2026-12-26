@@ -34,7 +34,6 @@ async function fetchRepoData() {
 
 function buildCard(repoInfo) {
   const lines = [
-    legacyCard(`Repository`, ``),
     '🔗 GitHub:',
     `${REPO_URL}`,
     '',
@@ -50,8 +49,7 @@ function buildCard(repoInfo) {
       `🔄 Last Update : ${new Date(repoInfo.updatedAt).toLocaleDateString('en-GB')}`,
       `👤 Owner : ${repoInfo.owner}`
     );
-  }
-  lines.push('', `> ${FOOTER}`);
+  }lines.push('');
   return lines.join('\n');
 }
 

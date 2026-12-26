@@ -27,7 +27,7 @@ Example: .runjs console.log("hello")`)}`);
 ` : '';
 
         sendInteractive(client, m, `${legacyCard(`JS OUTPUT`, `${output}
-${error}━━━━━━━━━━`)}`);
+${error}`)}`);
 
     } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

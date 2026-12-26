@@ -89,7 +89,6 @@ Converting to WhatsApp stickers...`)}`);
                 sentCount++;
 
                 if ((i + 1) % 3 === 0) await new Promise(r => setTimeout(r, 800));
-
             } catch { failedCount++; }
             finally {
                 if (tempFile) await fs.unlink(tempFile).catch(() => {});
@@ -103,7 +102,6 @@ Skipped ${tgsSkipped} .tgs (Lottie, unsupported)` : '';
         await sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Success: ${sentCount} stickers
 Failed: ${failedCount} stickers${extraNote}
 Pack: ${packTitle}`)}`);
-
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         await sendInteractive(client, m, `${legacyCard(`ERROR`, `Something broke!

@@ -83,7 +83,6 @@ export default async (context) => {
             {
                 text: `${legacyCard(`IMAGE ANALYsIs`, `${result.split('\n').map(l => `│ ${l}`).join('\n')}`)}` }
         );
-
     } catch (err) {
         console.error('vision error:', err);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

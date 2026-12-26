@@ -48,7 +48,6 @@ ${body}`)}`;
 Options:
 ${prefix}chatbotpm on
 ${prefix}chatbotpm off`)}`);
-
       } catch {
         client.sendMessage(m.chat, { text: fmt('AUTO AI', 'something broke. try again.') });
       }

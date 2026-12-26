@@ -69,7 +69,6 @@ A miraculous achievement.`)}`
                 fs.unlinkSync(tempFile);
                 fs.unlinkSync(outPath);
             } catch (e) {}
-
         } catch (err) {
             console.error('ToImg error:', err);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

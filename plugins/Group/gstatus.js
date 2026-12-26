@@ -375,7 +375,6 @@ ${prefix}gstatus all Caption — send to ALL groups`)}`
         const countNote = postCount > 1 ? ` (${posted}/${postCount} posted${postError ? ', stopped: ' + postError.message : ''})` : '';
         await client.sendMessage(m.chat, { text: _fmt('✅ Status posted to group!' + countNote) });
       }
-
     } catch (error) {
       console.error('GStatus Error:', error);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

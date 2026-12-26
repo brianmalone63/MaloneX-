@@ -107,7 +107,7 @@ Example: .table epl`)}`);
                     body += `${num(r.rank)} ${r.team} — ${num(r.played)} ${num(r.wins)} ${num(r.draws)} ${num(r.losses)} ${num(r.gf)} ${num(r.ga)} ${gdText(r.gd)} ${num(r.points)}
 `;
                 });
-                await sendInteractive(client, m, `${legacyCard(`TABLE`, `${body}━━━━━━━━━━`)}`);
+                await sendInteractive(client, m, `${legacyCard(`TABLE`, `${body}`)}`);
             }
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
         } catch (err) {

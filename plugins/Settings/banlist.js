@@ -14,29 +14,13 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await sendInteractive(client, m,
-                `` +
-                `${legacyCard(`BAN LIST`, ``)}` +
-                `
-` +
-                `There are no banned users at the moment.
-` +
-                `━━━━━━━━━━
-` +
-                `> 👑 *MaloneX*`
+                `There are no banned users at the moment.`
             );
         }
 
         const list = bannedUsers.map((num, index) => `${index + 1}. ${num}`).join('\n');
         await sendInteractive(client, m,
-            `` +
-            `${legacyCard(`BAN LIST`, ``)}` +
-            `
-` +
-            `${list}
-` +
-            `━━━━━━━━━━
-` +
-            `> 👑 *MaloneX*`
+            `${list}`
         );
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     });

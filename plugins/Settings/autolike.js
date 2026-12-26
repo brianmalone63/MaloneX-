@@ -51,7 +51,6 @@ export default async (context) => {
 Options:
 ${prefix}autolike on
 ${prefix}autolike off`)}`);
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error('Autolike command error:', error);

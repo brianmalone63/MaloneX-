@@ -45,5 +45,4 @@ await new Promise(r => setTimeout(r, 1500));
          }
 await sendInteractive(client, m, `${legacyCard(`DONE`, `Message sent across all groups.`)}`);
 })
-
 }

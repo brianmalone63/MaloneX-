@@ -85,7 +85,6 @@ Response Time: ${responseTime}`,
                     ]
                 }
             });
-
         } catch (error) {
             console.error('Shorten error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

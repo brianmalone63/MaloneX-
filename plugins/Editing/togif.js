@@ -42,7 +42,6 @@ Example: .togif 😂`)}`);
             image: buffer,
             caption: `${legacyCard(`EMOJI ART`, `${emoji}`)}`
         });
-
     } catch (error) {
         console.error("togif command error:", error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

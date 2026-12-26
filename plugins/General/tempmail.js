@@ -94,7 +94,7 @@ Tap Check Inbox below to view your mails`)}`;
                     {
                         interactiveMessage: {
                             body: { text: bodyText },
-                            footer: { text: '> 👑 *MaloneX*' },
+                            footer: { text: '' },
                             header: { title: 'Temp Mail', subtitle: '', hasMediaAttachment: false },
                             nativeFlowMessage: {
                                 messageParamsJson: '{}',

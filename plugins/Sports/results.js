@@ -30,7 +30,7 @@ Example: .results laliga`)}`);
 `;
             matches.slice(0, 12).forEach(mt => { body += `${formatMatch(mt)}
 `; });
-            return sendInteractive(client, m, `${legacyCard(`RESULTS`, `${body}━━━━━━━━━━`)}`);
+            return sendInteractive(client, m, `${legacyCard(`RESULTS`, `${body}`)}`);
         } catch (err) {
             console.error('Results error:', err.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

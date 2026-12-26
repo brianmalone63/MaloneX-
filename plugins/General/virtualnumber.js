@@ -27,7 +27,7 @@ ${negara} ${bendera}`;
             {
                 interactiveMessage: {
                     body: { text: title },
-                    footer: { text: '> 👑 *MaloneX*' },
+                    footer: { text: '' },
                     nativeFlowMessage: {
                         messageVersion: 1,
                         buttons: [
@@ -64,7 +64,7 @@ ${negara} ${bendera}`;
 
     const btnV2 = new ButtonV2(client);
     btnV2.setBody(title)
-        .setFooter('> 👑 *MaloneX*')
+        .setFooter('')
         .setThumbnail(THUMB)
         .addButton('🔄 Generate New', `${prefix}virtualnumber`)
         .addButton('💬 Check OTP', `${prefix}virtualnumber otp ${nomor}`);
@@ -105,7 +105,7 @@ _No new OTPs received yet._`;
 
     const btnV2 = new ButtonV2(client);
     btnV2.setBody(title)
-        .setFooter('> 👑 *MaloneX*')
+        .setFooter('')
         .setThumbnail(THUMB)
         .addButton('🔄 Re-check OTP', `${prefix}virtualnumber otp ${nomor}`)
         .addButton('🆕 New Number', `${prefix}virtualnumber`);

@@ -14,7 +14,7 @@ async function sendSelectButtons(client, m, fq, bodyText, title, rows) {
     }
     try {
         const btnV2 = new ButtonV2(client);
-        btnV2.setBody(bodyText).setFooter('> 👑 *MaloneX*');
+        btnV2.setBody(bodyText).setFooter('');
         for (const row of rows.slice(0, 3)) {
             btnV2.addButton(row.header || row.title, row.id);
         }

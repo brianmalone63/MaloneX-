@@ -162,7 +162,6 @@ Then try again, if you can
 manage that.`)}`);
                 }
             });
-
         } catch (error) {
             console.error("Error in pair command:", error);
             await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } }).catch(() => {});

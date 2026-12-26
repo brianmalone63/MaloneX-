@@ -54,7 +54,7 @@ for (const eff of EFFECTS) {
                 }
                 if (text.length > 50) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return sendInteractive(client, m, 'Text too long. Max 50 chars.\n> 👑 *MaloneX*');
+                    return sendInteractive(client, m, 'Text too long. Max 50 chars.');
                 }
                 try {
                     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });

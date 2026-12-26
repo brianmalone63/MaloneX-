@@ -76,7 +76,6 @@ Bot will crawl HTML, CSS, JS, and media.`)}`);
         } else {
             await sendInteractive(client, m, `${legacyCard(`INSPECTWEB`, `No media files found. Empty site, empty soul.`)}`);
         }
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         console.error(error);

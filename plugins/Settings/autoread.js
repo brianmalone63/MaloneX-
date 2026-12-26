@@ -53,7 +53,6 @@ export default async (context) => {
 Options:
 ${prefix}autoread on
 ${prefix}autoread off`)}`);
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await client.sendMessage(

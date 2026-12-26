@@ -53,6 +53,5 @@ Promotions are under my control, king!
 Options:
 ${prefix}antipromote on
 ${prefix}antipromote off`)}`);
-
   });
 };

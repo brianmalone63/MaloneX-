@@ -285,7 +285,6 @@ ${prefix}ttt <1-9> to play`)}` });
 
       games.set(key, board);
       await sendBoard(sock, m, prefix, botNumber, board, 'Your turn.', false);
-
     } catch (error) {
       console.error(`TicTacToe error: ${error.stack}`);
       games.delete(key);

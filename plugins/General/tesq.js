@@ -16,7 +16,6 @@ export default {
         const msgText = text || 'HACKED BY MALONEX 💀';
         const intro = `*MALONEX AI*
 Here's what I found:
-
 `;
         const unifiedData = Buffer.from(JSON.stringify({
             response_id: randomUUID(),

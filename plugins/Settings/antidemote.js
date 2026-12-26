@@ -53,6 +53,5 @@ Demotions are under my watch, king!
 Options:
 ${prefix}antidemote on
 ${prefix}antidemote off`)}`);
-
   });
 };

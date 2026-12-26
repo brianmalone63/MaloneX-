@@ -98,17 +98,14 @@ export default {
             const mentionDigits = useLidMention ? lidNum : (phone || lidNum);
             const mentionJid = useLidMention ? lidJid : (pnJid || lidJid);
             const lines = [
-                legacyCard(`LOOKUP`, ``),
                 ` *Lookup For - 〔 @${mentionDigits} 〕*`,
                 '',
-                ` *Username:* ${username ? '@' + username : 'Not set'}`,
-                ` *Name:* ${name}`,
-                ` *LID:* ${lidNum || 'Unknown'}`,
-                ` *JID:* ${pnJid || 'Unknown'}`,
-                ` *LID JID:* ${lidJid || 'Unknown'}`,
-                ` *PhoneNum (PN):* ${phone ? '+' + phone : 'Unknown'}`,
-                '',
-                '> 👑 *MaloneX*'
+                `*Username:* ${username ? '@' + username : 'Not set'}`,
+                `*Name:* ${name}`,
+                `*LID:* ${lidNum || 'Unknown'}`,
+                `*JID:* ${pnJid || 'Unknown'}`,
+                `*LID JID:* ${lidJid || 'Unknown'}`,
+                `*PhoneNum (PN):* ${phone ? '+' + phone : 'Unknown'}`,
             ];
 
             const mentions = [mentionJid].filter(Boolean);

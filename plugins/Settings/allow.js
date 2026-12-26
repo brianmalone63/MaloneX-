@@ -88,7 +88,6 @@ ${body}`)}`;
                 return client.sendMessage(m.chat, {
                     text: fmt('ALLOW', [`Added: ${num}`, 'AutoAI will respond to them even while off.'])
                 });
-
             } catch {
                 client.sendMessage(m.chat, {
                     text: fmt('ALLOW', 'something broke. try again.')

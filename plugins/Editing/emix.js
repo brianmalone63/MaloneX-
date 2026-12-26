@@ -40,7 +40,6 @@ them with '+'.`)}`);
       const stickerBuffer2 = await stickerMess.toBuffer();
       await client.sendMessage(m.chat, { sticker: stickerBuffer2 });
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-
     } else {
       sendInteractive(client, m, `${legacyCard(`FAILED`, `Unable to create emoji mix.
 Invalid emoji combination.`)}`);
@@ -51,5 +50,4 @@ Invalid emoji combination.`)}`);
 the emoji mix.
 ${error}`)}`);
   }
-
 }

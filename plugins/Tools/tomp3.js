@@ -68,7 +68,6 @@ Try again or resend the video.`)}`);
                 mimetype: 'audio/ogg; codecs=opus',
                 ptt: true
             });
-
         } catch (err) {
             console.error('tomp3 error:', err);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -83,7 +82,6 @@ Try again or resend the video.`)}`);
             }
 
             await sendInteractive(client, m, `${legacyCard(`FAILED`, `${userMessage}`)}`);
-
         } finally {
             try { if (tempInput) fs.unlinkSync(tempInput); } catch (_) {}
             try { if (tempOutput) fs.unlinkSync(tempOutput); } catch (_) {}

@@ -55,7 +55,6 @@ export default {
                 mimetype: 'application/gzip',
                 caption: `${legacyCard(`NPM`, `${query} v${latest}`)}`
             });
-
         } catch (error) {
             console.error('NPM download error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

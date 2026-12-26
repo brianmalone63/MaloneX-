@@ -40,7 +40,6 @@ export default async (context) => {
         );
 
         await client.sendMessage(m.chat, { react: { text: "✅", key: m.reactKey } });
-
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: "❌", key: m.reactKey } });
         sendInteractive(client, m, `${legacyCard(`APK ERROR`, `APK download failed, not my problem.`)}` + error + '');

@@ -57,10 +57,6 @@ export default {
             const botNum = (client.user?.id || '').split('@')[0].split(':')[0];
 
             const text =
-                `` +
-                `${legacyCard(`BOT STATS`, ``)}` +
-                `
-` +
                 `🤖 *Bot Name:* ${bName}
 ` +
                 `📱 *Bot Number:* +${botNum}
@@ -69,8 +65,7 @@ export default {
 ` +
                 `
 ` +
-                `${legacyCard(`System`, ``)}` +
-                `
+                `*System*
 ` +
                 `🧠 *RAM:* ${usedMB} MB used
 ` +
@@ -82,8 +77,7 @@ export default {
 ` +
                 `
 ` +
-                `${legacyCard(`Bot Data`, ``)}` +
-                `
+                `*Bot Data*
 ` +
                 `📋 *Commands:* ${cmdCount}
 ` +
@@ -91,13 +85,7 @@ export default {
 ` +
                 `🛡️ *Sudo Users:* ${sudoUsers.length}
 ` +
-                `🚫 *Banned Users:* ${bannedUsers.length}
-` +
-                `
-` +
-                `━━━━━━━━━━
-` +
-                `> 👑 *MaloneX*`;
+                `🚫 *Banned Users:* ${bannedUsers.length}`;
 
             await client.sendMessage(m.chat, { react: { text: '📊', key: m.reactKey } });
             await client.sendMessage(m.chat, { text });

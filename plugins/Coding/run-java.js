@@ -23,12 +23,9 @@ ${result.stderr ? '│ stderr: ' + result.stderr : ''}`)}`);
 }
 
 runCode();
-
 } else {
 
 sendInteractive(client, m, `${legacyCard(`JAVA COMPILER`, `Quote a valid and short Java code
 to compile, you absolute walnut.`)}`)
-
 }
-
 }

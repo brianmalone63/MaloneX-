@@ -21,21 +21,7 @@ let trialConfirmedPaid = false;
 // the trial check silently stop working.
 let latestSocket = null;
 let latestUserId = '';
-let latestBotJid = '';
-
-function getGreeting() {
-  const hour = DateTime.now().setZone("Africa/Nairobi").hour;
-  if (hour >= 5 && hour < 12) return "Hey there! Ready to kick off the day?";
-  if (hour >= 12 && hour < 18) return "What's up? Time to make things happen!";
-  if (hour >= 18 && hour < 22) return "Evening vibes! Let's get to it!";
-  return "Late night? Let's see what's cooking!";
-}
-
-function getCurrentTime() {
-  return DateTime.now().setZone("Africa/Nairobi").toLocaleString(DateTime.TIME_SIMPLE);
-}
-
-async function fetchTrialStatus(userId) {
+let latestBotJid = '';async function fetchTrialStatus(userId) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
@@ -183,34 +169,20 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
 
       const firstMessage = isNewUser
         ? [
-            `*👑 ${BRAND.upper} · CONNECTED*`,
-            rule(),
-            `${getGreeting()}`,
-            '',
-            `Welcome to *${BRAND.name}* — you're connected.`,
+            `Connected to *${BRAND.name}*.`,
             '',
             row('Mode', settings.mode, '📡'),
             row('Prefix', settings.prefix, '⌨️'),
             row('Commands', String(totalCommands), '📦'),
-            row('Time', getCurrentTime(), '🕒'),
             '',
-            `> *New user alert:* you've been added to the sudo list.`,
-            rule(),
-            footer()
+            `> New user: you've been added to the sudo list.`
           ].join("\n")
         : [
-            `*👑 ${BRAND.upper} · CONNECTED*`,
-            rule(),
-            `${getGreeting()}`,
-            '',
-            `Welcome back to *${BRAND.name}* — connection established.`,
+            `Connected to *${BRAND.name}*.`,
             '',
             row('Mode', settings.mode, '📡'),
             row('Prefix', settings.prefix, '⌨️'),
-            row('Commands', String(totalCommands), '📦'),
-            row('Time', getCurrentTime(), '🕒'),
-            rule(),
-            footer()
+            row('Commands', String(totalCommands), '📦')
           ].join("\n");
 
       const effectivePrefix = settings.prefix || '.';
@@ -225,14 +197,10 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
 
         if (device === 'ios') {
           const iosQuickText = [
-            `*⚡ ${BRAND.upper} · QUICK START*`,
-            rule(),
             `• ${effectivePrefix}menu — view all commands`,
             `• ${effectivePrefix}settings — bot configuration`,
             `• ${effectivePrefix}ping — bot speed`,
-            `• ${effectivePrefix}uptime — bot uptime`,
-            rule(),
-            footer('')
+            `• ${effectivePrefix}uptime — bot uptime`
           ].join('\n');
           await socket.sendMessage(botJid, { text: iosQuickText });
         } else {
@@ -240,21 +208,17 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
             const btnV2 = new ButtonV2(socket);
             btnV2.setBody(`*${BRAND.name} is ready.*
 Pick an option below to get started.`)
-                .setFooter(footer('', { withTime: false }))
+                .setFooter('')
                 .addButton('𝐌𝐞𝐧𝐮', `${effectivePrefix}menu`)
                 .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${effectivePrefix}settings`)
                 .addButton('𝐏𝐢𝐧𝐠', `${effectivePrefix}ping`);
             await btnV2.send(botJid, { userJid: socket.user?.id || '' });
           } catch {
             const quickText = [
-              `*⚡ ${BRAND.upper} · QUICK START*`,
-              rule(),
               `• ${effectivePrefix}menu — view all commands`,
               `• ${effectivePrefix}settings — bot configuration`,
               `• ${effectivePrefix}ping — bot speed`,
-              `• ${effectivePrefix}uptime — bot uptime`,
-              rule(),
-              footer('')
+              `• ${effectivePrefix}uptime — bot uptime`
             ].join('\n');
             await socket.sendMessage(botJid, { text: quickText });
           }

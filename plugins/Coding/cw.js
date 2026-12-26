@@ -51,7 +51,6 @@ ${result.downloadUrl}
 Click the link above to download the ZIP`)}`;
 
         await client.sendMessage(m.chat, { text: caption });
-
     } catch (error) {
         console.error("Web2Zip error:", error.response?.status, error.message);
 

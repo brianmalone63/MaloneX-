@@ -9,11 +9,7 @@ import { BRAND, rule, footer, note } from '../../lib/brand.js';
 const execAsync = promisify(exec);
 const BAILEYS_SPEC = '@whiskeysockets/baileys@github:xhclintohn/Baileys#test';
 
-const card = (body) => `*🚀 ${BRAND.upper} · BAILEYS UPDATE*
-${rule()}
-${body}
-${rule()}
-${footer()}`;
+const card = (body) => body;
 
 function readBaileysVersion(root) {
     try {
@@ -40,7 +36,6 @@ export default {
                 await sendInteractive(client, m, card(
                     `Updating Baileys only…
 Installed now: ${before}
-
 ` +
                     note('node_modules is left in place — nothing is wiped. Much lighter than a full reinstall.')
                 ));
@@ -59,7 +54,6 @@ Installed now: ${before}
                 await sendInteractive(client, m, card(
                     `*✅ Baileys updated*
 ${before} → ${after}
-
 ` +
                     out +
                     (errTail ? `
@@ -77,7 +71,6 @@ ${errTail}` : '') + '\n\n' +
                     `*❌ Update failed*
 
 ${short}
-
 ` +
                     note(`Nothing was deleted — the bot is still running on Baileys ${before}. Safe to try again, or restart from the panel instead.`)
                 ));

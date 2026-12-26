@@ -22,7 +22,6 @@ export default async (context) => {
             caption: `${legacyCard(`NSFW`, `Type: ass
 Requested content.`)}`
         });
-
     } catch (error) {
         console.error('NSFW error:', error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

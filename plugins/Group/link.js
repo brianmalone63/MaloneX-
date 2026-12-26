@@ -14,20 +14,11 @@ export default async (context) => {
       const link = `https://chat.whatsapp.com/${code}`;
 
       const bodyText =
-        `${legacyCard(`GROUP LINK`, ``)}` +
-        `
-` +
         `${link}
-` +
-        `
-` +
-        `Here's your precious link.
-` +
-        `Copy it and stop bugging me.
-` +
-        `━━━━━━━━━━
-` +
-        `> 👑 *MaloneX*`;
+
+Here's your precious link.
+Copy it and stop bugging me.`;
+
 
       let sent = false;
       try {

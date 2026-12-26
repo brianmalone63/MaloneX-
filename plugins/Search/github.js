@@ -98,7 +98,6 @@ import fetch from 'node-fetch';
               } catch {}
           }
           return sendInteractive(client, m, fmt(lines));
-
       } catch (err) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, fmt([

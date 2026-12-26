@@ -50,10 +50,6 @@ export default async (context) => {
 ` : '') +
                   `🔗 *Video*: ${videoUrl}
 ` +
-                  `━━━━━━━━━━
-> 👑 *MaloneX*
-` +
-                  `Powered by MaloneX`;
 
   await sendInteractive(client, m, formatStylishReply(response));
 };

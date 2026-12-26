@@ -45,7 +45,6 @@ Total Emails: 0`)}`);
             } else {
                 await client.sendMessage(m.chat, { text: inboxText });
             }
-
         } catch (error) {
             console.error('TempInbox error:', error.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

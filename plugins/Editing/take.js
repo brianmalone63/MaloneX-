@@ -81,7 +81,6 @@ or sticker to steal the watermark.`));
         await client.sendMessage(m.chat, { sticker: stickerBuffer });
 
         await fs.unlink(tempFile).catch(() => {});
-
     } catch (error) {
         console.error('WatermarkSticker error:', error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

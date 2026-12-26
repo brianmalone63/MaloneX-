@@ -79,7 +79,6 @@ NSFW result.`)}`,
                     sourceUrl: videoUrl,
                     mediaType: 2,
                     renderLargerThumbnail: true } } });
-
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         sendInteractive(client, m, `${legacyCard(`ERROR`, `Something went wrong.

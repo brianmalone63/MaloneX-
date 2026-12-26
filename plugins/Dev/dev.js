@@ -1,7 +1,7 @@
 import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { getSudoUsers, getBannedUsers } from '../../database/config.js';
-import { BRAND, rule, section, row, footer, note } from '../../lib/brand.js';
+import { BRAND, section, row } from '../../lib/brand.js';
 
 export default {
   name: 'dev',
@@ -31,8 +31,6 @@ export default {
     } catch {}
 
     const bodyText =
-      `*👑 ${BRAND.upper} · OWNER DETAILS*
-` + rule() + '\n' +
       section('Owner') + '\n' +
       row('Owner', `@${devPhone} 🇰🇪`, '👤') + '\n' +
       row('Tag', `@${devName}`, '📌') + '\n' +
@@ -48,10 +46,7 @@ export default {
 ` +
       `• Be respectful — no spam
 ` +
-      `• Serious bugs only` + '\n' +
-      note(`Respect the owner ❤️`) + '\n' +
-      rule() + '\n' +
-      footer('', { withTime: false });
+      `• Serious bugs only`;
 
     try {
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
@@ -63,7 +58,7 @@ export default {
             hasMediaAttachment: false
           },
           body: { text: bodyText },
-          footer: { text: footer('', { withTime: false }) },
+          footer: { text: '' },
           nativeFlowMessage: {
             buttons: [
               {
@@ -131,7 +126,6 @@ END:VCARD`;
           contacts: [{ vcard }]
         }
       });
-
     } catch (error) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       const vcard = `BEGIN:VCARD

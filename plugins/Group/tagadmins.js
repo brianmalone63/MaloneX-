@@ -14,7 +14,7 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
             if (!m.isGroup) return sendInteractive(client, m, `Group only command.
-> 👑 *MaloneX*`);
+`);
 
             const resolveParticipantJid = (p, participants) => {
                 if (p.pn) return String(p.pn).replace(/\D/g, '') + '@s.whatsapp.net';
@@ -29,15 +29,12 @@ export default {
                 const mentions = admins.map(p => resolveParticipantJid(p, participants)).filter(Boolean);
 
                 if (!mentions.length) return sendInteractive(client, m, `No admins found in this group.
-> 👑 *MaloneX*`);
+`);
 
                 const txt = [
-                    `${legacyCard(`ADMINS`, ``)}`,
                     text ? `${text}` : `Calling all admins 📢`,
                     ``,
-                    ...mentions.map(id => `@${id.split('@')[0]}`),
-                    `━━━━━━━━━━
-> 👑 *MaloneX*`
+                    ...mentions.map(id => `@${id.split('@')[0]}`)
                 ].join('\n');
 
                 await client.sendMessage(m.chat, { text: txt, mentions });
@@ -45,7 +42,7 @@ export default {
             } catch (err) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                 await sendInteractive(client, m, `Failed to fetch admins.
-> 👑 *MaloneX*`);
+`);
             }
         });
     }

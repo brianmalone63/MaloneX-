@@ -31,12 +31,10 @@ try {
 
         await client.sendMessage(m.chat, { image: result, caption: cap });
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-
 } catch (e) {
 
 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
 sendInteractive(client, m, `${legacyCard(`ERROR`, `Something went wrong.
 Try again later.`)}`)
-
 }
     }

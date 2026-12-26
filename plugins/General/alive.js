@@ -102,7 +102,6 @@ help, which you probably do.`)}`;
           }
         } catch (err) {}
       }
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await sendInteractive(client, m, `${legacyCard(`CRAsHED`, `Something broke.

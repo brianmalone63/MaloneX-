@@ -73,7 +73,6 @@ Quote a valid image.`)}`);
                     caption: `${legacyCard(`TOBUGIL`, `Wkwk.`)}`
                 }
             );
-
         } catch (error) {
             console.error('Tobugil error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

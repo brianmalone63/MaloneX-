@@ -23,12 +23,9 @@ ${result.stderr ? '│ stderr: ' + result.stderr : ''}`)}`);
 }
 
 runCode();
-
 } else {
 
 sendInteractive(client, m, `${legacyCard(`PYTHON COMPILER`, `Quote a valid and short Python code
 to compile, you absolute walnut.`)}`)
-
 }
-
 }

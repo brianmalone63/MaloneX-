@@ -31,7 +31,7 @@ Example: .livescore epl`)}`);
                     next.slice(0, 5).forEach(mt => { body += `${formatMatch(mt)}
 `; });
                 }
-                return sendInteractive(client, m, `${legacyCard(`LIVE SCORE`, `${body}━━━━━━━━━━`)}`);
+                return sendInteractive(client, m, `${legacyCard(`LIVE SCORE`, `${body}`)}`);
             }
 
             const order = { in: 0, pre: 1, post: 2 };
@@ -42,7 +42,7 @@ Example: .livescore epl`)}`);
             matches.slice(0, 15).forEach(mt => { body += `${formatMatch(mt)}
 `; });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `${legacyCard(`LIVE SCORE`, `${body}━━━━━━━━━━`)}`);
+            return sendInteractive(client, m, `${legacyCard(`LIVE SCORE`, `${body}`)}`);
         } catch (err) {
             console.error('LiveScore error:', err.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

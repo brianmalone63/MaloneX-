@@ -33,7 +33,7 @@ import { legacyCard } from '../../lib/brand.js';
           const heapBar = bar(mu.heapUsed, mu.heapTotal);
 
           const msg =
-              `${legacyCard(`BOT MEMORY`, ``)}` +
+              
               `📦 Heap Used:  ${heapUsed} MB
 ` +
               `📊 Heap Total: ${heapTotal} MB
@@ -52,11 +52,7 @@ import { legacyCard } from '../../lib/brand.js';
 ` +
               `🟢 Node:       ${process.version}
 ` +
-              `💻 Platform:   ${process.platform}
-` +
-              `━━━━━━━━━━
-` +
-              `> 👑 *MaloneX*`;
+              `💻 Platform:   ${process.platform}`;
 
           await sendInteractive(client, m, msg);
       }

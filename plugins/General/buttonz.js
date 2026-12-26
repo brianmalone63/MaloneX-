@@ -35,7 +35,6 @@ export default {
         headerType: 1,
         viewOnce: true
       });
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error(`Menu command error: ${error.stack}`);

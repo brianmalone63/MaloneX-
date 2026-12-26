@@ -152,7 +152,7 @@ ${aliasNote}│ `)}`;
                 caption: `${legacyCard(`GETCMD`, `📄 ${commandName}.js
 Category: ${category}
 Size: ${data.length} chars
-${aliasNote}━━━━━━━━━━`)}`
+${aliasNote}`)}`
             });
 
             fileFound = true;

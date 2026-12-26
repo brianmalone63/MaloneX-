@@ -23,7 +23,7 @@ export default {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`BRAT`, `Text required.
-@`)}` + m.sender.split('@')[0] + '!\nExample: ' + prefix + 'brat hello\n> 👑 *MaloneX*', { mentions: [m.sender] });
+@`)}` + m.sender.split('@')[0] + '!\nExample: ' + prefix + 'brat hello​', { mentions: [m.sender] });
         }
 
         try {

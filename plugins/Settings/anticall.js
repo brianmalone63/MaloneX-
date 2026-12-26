@@ -54,7 +54,6 @@ export default async (context) => {
 Options:
 ${prefix}anticall on
 ${prefix}anticall off`)}`);
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await client.sendMessage(

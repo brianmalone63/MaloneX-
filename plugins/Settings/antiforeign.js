@@ -73,7 +73,6 @@ export default async (context) => {
 Options:
 ${prefix}antiforeign on
 ${prefix}antiforeign off`)}`);
-
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error('[Antiforeign] Error in command:', error);

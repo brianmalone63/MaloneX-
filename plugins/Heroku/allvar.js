@@ -34,7 +34,7 @@ export default async (context) => {
                 return await sendInteractive(client, m, legacyCard(`HEROKU VARS`, `No config vars found.`));
             }
 
-            let msg = `${legacyCard(`HEROKU VARS`, ``)}`;
+            let msg = ``;
             for (const [key, value] of Object.entries(configVars)) {
                 msg += `${key}: ${isSensitive(key) ? '**REDACTED**' : value}
 `;
