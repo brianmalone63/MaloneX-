@@ -1,6 +1,6 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
-
 import { legacyCard } from '../../lib/brand.js';
+import { keithAiText } from '../../lib/keithApi.js';
 
 const box = (title, body) => `${legacyCard(`${title}`, `${body}`)}`;
 
@@ -12,25 +12,20 @@ export default {
     const { client, m, text } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
 
-    if (!text) {
-      await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
+    if (!text?.trim()) {
       return sendInteractive(client, m, box('BLACKBOX AI', 'Ask me anything or give me a coding task.\nExample: .blackbox write a javascript function to sum an array'));
     }
 
     try {
-      const res = await fetch(`https://apiii-xrina.my.id/ai/blackbox-ai?text=${encodeURIComponent(text)}`, {
-        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' },
-        signal: AbortSignal.timeout(90000)
-      });
-      const data = await res.json();
-      if (!data?.status || !data?.data?.response) throw new Error(data?.message || 'No response from Blackbox AI');
-
+      const { text: reply, fellBack } = await keithAiText(['/ai/blackbox'], text, { timeout: 90000 });
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('BLACKBOX AI', data.data.response));
+      const body = fellBack
+        ? `${reply}\n\n> Blackbox endpoint is down right now — answered by Keith AI.`
+        : reply;
+      return sendInteractive(client, m, box('BLACKBOX AI', body));
     } catch (e) {
-      console.error('blackbox error:', e);
-      await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('BLACKBOX AI', `Failed: ${e.message || e}`));
+      console.error('blackbox error:', e?.message);
+      return sendInteractive(client, m, box('BLACKBOX AI', `AI service unavailable: ${e?.message || e}`));
     }
   }
 };

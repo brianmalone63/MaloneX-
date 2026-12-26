@@ -75,7 +75,7 @@ export default {
 
     const externalAdReply = {
       title: `${botname}`,
-      body: 'Smart • Fast • Reliable',
+      body: 'MaloneX bot script',
       mediaType: 1,
       mediaUrl: '',
       showAdAttribution: false,

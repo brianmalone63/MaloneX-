@@ -65,7 +65,7 @@ export default {
         note(`Only owner/sudo can change settings — they save instantly.`)
       ];
 
-      const message = card({ module: 'SETTINGS', body, tagline: BRAND.taglines.settings });
+      const message = card({ module: 'SETTINGS', body, tagline: '' });
       await sendInteractive(client, m, message);
     });
   }

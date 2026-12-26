@@ -51,7 +51,7 @@ export default {
       `• Serious bugs only` + '\n' +
       note(`Respect the owner ❤️`) + '\n' +
       rule() + '\n' +
-      footer(BRAND.taglines.owner, { withTime: false });
+      footer('', { withTime: false });
 
     try {
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
@@ -60,7 +60,6 @@ export default {
         interactiveMessage: {
           header: {
             title: BRAND.name,
-            subtitle: BRAND.tagline,
             hasMediaAttachment: false
           },
           body: { text: bodyText },

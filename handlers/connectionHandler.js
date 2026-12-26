@@ -196,7 +196,7 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
             '',
             `> *New user alert:* you've been added to the sudo list.`,
             rule(),
-            footer(BRAND.taglines.menu)
+            footer()
           ].join("\n")
         : [
             `*👑 ${BRAND.upper} · CONNECTED*`,
@@ -210,7 +210,7 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
             row('Commands', String(totalCommands), '📦'),
             row('Time', getCurrentTime(), '🕒'),
             rule(),
-            footer(BRAND.taglines.menu)
+            footer()
           ].join("\n");
 
       const effectivePrefix = settings.prefix || '.';

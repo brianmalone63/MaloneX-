@@ -40,7 +40,7 @@ export default {
     }
 
     parts.push(rule());
-    parts.push(footer(BRAND.taglines.menu));
+    parts.push(footer());
     const menuText = parts.join('\n');
 
     await client.sendMessage(m.chat, {

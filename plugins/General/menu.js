@@ -50,7 +50,7 @@ const registerCategoryHandler = async (client, m, pict, categories) => {
             const text =
                 `${ICON.menu} *${BRAND.upper} · ${cat.name}*\n` + rule() + '\n' +
                 cat.commands.map(c => `• *${c}*`).join('\n') + '\n' + rule() + '\n' +
-                footer(BRAND.taglines.menu);
+                footer();
             if (pict) {
                 try {
                     return await client.sendMessage(m.chat, { image: pict, caption: text, mentions: [m.sender] }, { quoted: ctx.message });
@@ -110,11 +110,11 @@ Text after "${commandName}" was ignored.
             `*🧭 Navigation*`,
             `> Tap a category below ⤵ · \`${prefix}menu3\` by number · \`${prefix}menu2\` full list`,
             rule(),
-            footer(BRAND.taglines.menu)
+            footer()
         ].join('\n');
 
         const menuText =
-            `${ICON.menu} *${BRAND.upper}* — _${BRAND.tagline}_
+            `${ICON.menu} *${BRAND.upper}*
 ` + rule() + '\n' + menuCaption;
 
         const sections = [
@@ -158,7 +158,7 @@ Text after "${commandName}" was ignored.
             const iosMenuText =
                 `${ICON.menu} *${BRAND.upper} · MENU*
 ` + rule() + '\n' +
-                `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_
+                `*${BRAND.name.toUpperCase()}* · MENU
 ` +
                 menuHead({ senderName, prefix, mode, totalCommands }).join('\n') + '\n' + rule() + '\n' +
                 `*▸ CORE*
@@ -190,7 +190,7 @@ Text after "${commandName}" was ignored.
                 `• ${prefix}editingmenu · ${prefix}effectsmenu · ${prefix}utilsmenu
 ` +
                 `• ${prefix}privacymenu
-` + rule() + '\n' + footer(BRAND.taglines.menu);
+` + rule() + '\n' + footer();
             await client.sendMessage(m.chat, {
                 text: iosMenuText, mentions: [m.sender]
             });
@@ -228,13 +228,12 @@ Text after "${commandName}" was ignored.
                 interactiveMessage: {
                     header: {
                         title: botname || BRAND.name,
-                        subtitle: BRAND.tagline,
                         hasMediaAttachment: true,
                         productMessage: {
                             product: {
                                 productImage: media.imageMessage,
                                 title: botname || BRAND.name,
-                                description: BRAND.tagline,
+                                description: 'Command menu',
                                 currencyCode: '',
                                 retailerId: '',
                                 url: HOSTING_URL,
@@ -245,7 +244,7 @@ Text after "${commandName}" was ignored.
                     },
                     body: { text: menuCaption },
                     footer: {
-                        text: `${footer(BRAND.taglines.menu)}
+                        text: `${footer()}
 > ${prefix}menu2 (full list) · ${prefix}menu3 (numbered)`
                     },
                     nativeFlowMessage: {
@@ -300,7 +299,7 @@ Text after "${commandName}" was ignored.
                             },
                             tap_target_configuration: {
                                 title: botname || BRAND.name,
-                                description: BRAND.tagline,
+                                description: 'Command menu',
                                 canonical_url: HOSTING_URL,
                                 domain: HOSTING_URL,
                                 button_index: 0
@@ -340,7 +339,7 @@ Text after "${commandName}" was ignored.
                .setContextInfo({
                    externalAdReply: {
                        title: '📢 View Channel',
-                       body: BRAND.tagline,
+                       body: 'Official WhatsApp Channel',
                        mediaType: 1,
                        thumbnail: menuPict,
                        mediaUrl: CHANNEL_URL,
@@ -361,7 +360,7 @@ Text after "${commandName}" was ignored.
                             mentionedJid: [m.sender],
                             externalAdReply: {
                                 title: botname || BRAND.name,
-                                body: BRAND.tagline,
+                                body: 'Command menu',
                                 mediaType: 1,
                                 thumbnail: menuPict,
                                 mediaUrl: '',
@@ -409,7 +408,7 @@ Text after "${commandName}" was ignored.
                     contextInfo: {
                         externalAdReply: {
                             title: botname || BRAND.name,
-                            body: BRAND.tagline,
+                            body: 'Command menu',
                             mediaType: 1,
                             thumbnail: menuPict,
                             mediaUrl: '',

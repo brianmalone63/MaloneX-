@@ -13,7 +13,7 @@ const card = (body) => `*🚀 ${BRAND.upper} · BAILEYS UPDATE*
 ${rule()}
 ${body}
 ${rule()}
-${footer(BRAND.taglines.update)}`;
+${footer()}`;
 
 function readBaileysVersion(root) {
     try {

@@ -1,6 +1,6 @@
 import { getCommandCategories } from '../../lib/menuCommands.js';
 import { openMenuSession, invalidChoiceHint, quotedContextOf } from '../../lib/menuSession.js';
-import { BRAND, rule, sectionRaw, footer, menuHead, timeGreeting, ICON } from '../../lib/brand.js';
+import { BRAND, rule, sectionRaw, footer, menuHead, ICON } from '../../lib/brand.js';
 
 const getCategoryText = (category) => {
     const cmds = category.commands || [];
@@ -11,7 +11,7 @@ const getCategoryText = (category) => {
         sectionRaw(`${category.name} — ${cmds.length} commands`) + '\n' +
         cmds.map(cmd => `• *${cmd}*`).join('\n') + '\n' +
         rule() + '\n' +
-        footer(BRAND.taglines.menu)
+        footer()
     );
 };
 
@@ -31,14 +31,13 @@ export default {
             caption:
                 `${ICON.menu} *${BRAND.upper} · MENU*\n` +
                 rule() + '\n' +
-                `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_\n` +
                 menuHead({ senderName, prefix, mode, totalCommands: total }).join('\n') + '\n' +
                 rule() + '\n' +
                 sectionRaw('Categories — reply with a number') + '\n' +
                 categories.map((cat, i) => `• *${i + 1}.* ${cat.name} (${cat.commands.length})`).join('\n') + '\n' +
                 `> Reply with a number to open a category. Send *0* to return here.\n` +
                 rule() + '\n' +
-                footer(BRAND.taglines.menu)
+                footer()
         });
 
         // Initial panel — image if available, guaranteed text fallback.

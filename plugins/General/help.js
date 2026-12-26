@@ -139,7 +139,7 @@ ${body}`)
             video: { usage: `${effectivePrefix}video <query>`, desc: 'Search for videos.' },
             gpt: { usage: `${effectivePrefix}gpt <prompt>`, desc: 'Chat with GPT AI.' },
             gemini: { usage: `${effectivePrefix}gemini <prompt>`, desc: 'Chat with Google Gemini AI.' },
-            groq: { usage: `${effectivePrefix}groq <prompt>`, desc: 'Chat with Groq AI (fast).' },
+            groq: { usage: `${effectivePrefix}groq <prompt>`, desc: 'Chat with Groq AI.' },
             darkgpt: { usage: `${effectivePrefix}darkgpt <prompt>`, desc: 'Chat with DarkGPT (no restrictions).' },
             imagine: { usage: `${effectivePrefix}imagine <prompt>`, desc: 'Generate AI images from text.' },
             sora: { usage: `${effectivePrefix}sora <prompt>`, desc: 'Generate AI video from text.' },
