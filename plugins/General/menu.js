@@ -94,18 +94,28 @@ Text after "${commandName}" was ignored.
         }
 
         const senderName = m.pushName || m.sender.split('@')[0].split(':')[0];
-        const menuHeadLines = [
-            `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_`,
+        // Premium menu body: one heading, personalized greeting, a vertical-bar
+        // stats block, short navigation hints — minimal separators, no
+        // repeated headings, key values highlighted.
+        const statRow = (icon, label, value) => `│ ${icon} *${label}:* ${value}`;
+        const menuCaption = [
+            `Hello, *${senderName}* — ${timeGreeting().toLowerCase()} 👋`,
             '',
-            ...menuHead({ senderName, prefix, mode, totalCommands }),
+            statRow('🤖', 'Bot', BRAND.name),
+            statRow('⌨️', 'Prefix', `\`${prefix}\``),
+            statRow('📡', 'Mode', `*${mode || 'public'}*`),
+            statRow('📦', 'Commands', `*${totalCommands}*`),
             '',
-            note(`Browse categories below, send ${prefix}menu3 to pick by number, or ${prefix}menu2 for the full text list.`)
-        ];
-        const menuCaption = menuHeadLines.join('\n');
+            rule(),
+            `*🧭 Navigation*`,
+            `> Tap a category below ⤵ · \`${prefix}menu3\` by number · \`${prefix}menu2\` full list`,
+            rule(),
+            footer(BRAND.taglines.menu)
+        ].join('\n');
 
         const menuText =
-            `${ICON.menu} *${BRAND.upper} · MENU*
-` + rule() + '\n' + menuCaption + '\n' + rule() + '\n' + footer(BRAND.taglines.menu);
+            `${ICON.menu} *${BRAND.upper}* — _${BRAND.tagline}_
+` + rule() + '\n' + menuCaption;
 
         const sections = [
             {
@@ -190,12 +200,17 @@ Text after "${commandName}" was ignored.
         let sentFancy = false;
         try {
             if (!menuPict?.length) throw new Error('no menu image');
-            const resized = await sharp(menuPict)
-               .resize(800, 436, { fit: 'cover', position: 'center' })
-               .jpeg({ quality: 90 })
+            // Aspect-safe preparation: the pool images are already exactly
+            // 1344×768 JPEG; 'inside' + withoutEnlargement only downscales
+            // oversize fallbacks and NEVER crops, stretches or letterboxes,
+            // so the full MaloneX logo always stays visible (the old
+            // fit:'cover' 800×436 crop was the image-fitting bug).
+            const prepared = await sharp(menuPict)
+               .resize({ width: 1344, height: 768, fit: 'inside', withoutEnlargement: true })
+               .jpeg({ quality: 88, mozjpeg: true })
                .toBuffer();
             const media = await prepareWAMessageMedia(
-                { image: resized },
+                { image: prepared },
                 { upload: client.waUploadToServer }
             );
             const { categories } = await getCommandCategories();
@@ -255,7 +270,7 @@ Text after "${commandName}" was ignored.
                             {
                                 name: 'cta_url',
                                 buttonParamsJson: JSON.stringify({
-                                    display_text: '📢 WhatsApp Channel',
+                                    display_text: '📢 View Channel',
                                     url: CHANNEL_URL,
                                     merchant_url: CHANNEL_URL,
                                     has_multiple_buttons: true
@@ -324,7 +339,7 @@ Text after "${commandName}" was ignored.
                .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`)
                .setContextInfo({
                    externalAdReply: {
-                       title: '📢 WhatsApp Channel',
+                       title: '📢 View Channel',
                        body: BRAND.tagline,
                        mediaType: 1,
                        thumbnail: menuPict,
@@ -368,7 +383,7 @@ Text after "${commandName}" was ignored.
                                 {
                                     name: 'cta_url',
                                     buttonParamsJson: JSON.stringify({
-                                        display_text: '📢 WhatsApp Channel',
+                                        display_text: '📢 View Channel',
                                         url: CHANNEL_URL,
                                         merchant_url: CHANNEL_URL
                                     })
