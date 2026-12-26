@@ -36,8 +36,7 @@ export default async (context) => {
       const first = media[0];
       sendBuf = await dlDownload(first.url, { headers: { Referer: 'https://www.instagram.com/' }, minBytes: 1000 });
       sendAsVideo = first.type === 'mp4';
-      caption = `${legacyCard(`ALLDL`, `📷 ${(title || 'Instagram Post').slice(0, 80)}
-👤 @${username || ''}`)}`;
+      caption = `${legacyCard(`ALLDL`, `📷 ${(title || 'Instagram Post').slice(0, 80)}${username ? `\n👤 @${username}` : ''}`)}`;
     } else if (isTW) {
       const media = await resolveTwitter(url);
       sendBuf = await dlDownload(media.link);

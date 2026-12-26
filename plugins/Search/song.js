@@ -1,55 +1,39 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
-  import { youtubeSearch } from '../../lib/downloaderChain.js';
+import { resolveYoutubeAudio, mediaBuffer } from '../../lib/downloaderChain.js';
+import { sendAudioSafe } from '../../lib/sendAudioSafe.js';
+
 import { legacyCard } from '../../lib/brand.js';
 
+// .song and .play share the same YouTube audio chain — .song sends the
+// actual audio file, exactly like .play, just with a music-facing caption.
 export default async (context) => {
   const { client, m, text } = context;
-  await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
+  await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
+  const fmt = (msg) => `${legacyCard(`SONG`, `${msg}`)}`;
 
-  const formatStylishReply = (message) => {
-    return `${legacyCard(`SONG`, `${message}`)}`;
-  };
+  try {
+    const query = (text || '').trim();
+    if (!query) {
+      await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
+      return sendInteractive(client, m, fmt('Provide a song name.\nExample: .song bella shmurda cash app'));
+    }
 
-  if (!text) {
-    await client.sendMessage(m.chat, { react: { text:'❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, formatStylishReply("Provide a song name. 🎵"));
-  }
+    if (query.length > 100) {
+      await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
+      return sendInteractive(client, m, fmt('Keep the song name short — max 100 characters.'));
+    }
 
-  if (text.length > 100) {
+    const media = await resolveYoutubeAudio(query);
+    const buf = await mediaBuffer(media);
+    const title = (media.title || query || 'audio').slice(0, 80);
+    const meta = [media.channel, media.duration].filter(Boolean).join(' · ');
+    const caption = fmt(`🎵 ${title}${meta ? `\n${meta}` : ''}`);
+
+    await sendAudioSafe(client, m.chat, buf, { title, quoted: m, caption });
+    await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+  } catch (error) {
+    console.error('song error:', error);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, formatStylishReply("Keep the song name short — max 100 characters."));
+    await sendInteractive(client, m, fmt(`Song failed: ${error.message || error}`));
   }
-
-  const videos = await youtubeSearch(text, { limit: 1 });
-  if (!videos || videos.length === 0) {
-    await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, formatStylishReply("No songs found. Try different keywords."));
-  }
-
-  const song = videos[0];
-  const title = song.title;
-  const artist = song.channel || "Unknown Artist";
-  const views = song.views ? song.views.toLocaleString() : "Unknown";
-  const duration = song.duration || "Unknown";
-  const uploaded = song.published || "Unknown";
-  const thumbnail = song.thumbnail || "";
-  const videoUrl = song.url;
-
-  const response = `${legacyCard(`SONG`, ``)}` +
-                  `*${title}* found for @${m.sender.split('@')[0].split(':')[0]}! 🎶
-` +
-                  `🎤 *Artist*: ${artist}
-` +
-                  `👀 *Views*: ${views}
-` +
-                  `⏱ *Duration*: ${duration}
-` +
-                  `📅 *Uploaded*: ${uploaded}
-` +
-                  (thumbnail ? `🖼 *Thumbnail*: ${thumbnail}
-` : '') +
-                  `🔗 *Video*: ${videoUrl}
-` +
-
-  await sendInteractive(client, m, formatStylishReply(response));
 };
